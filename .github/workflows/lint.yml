@@ -26,9 +26,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: lycheeverse/lychee-action@v2
         with:
+          # MakerWorld sits behind a bot challenge that answers 403, so its URLs
+          # cannot be checked automatically; they are verified by hand instead.
           args: >-
             --no-progress
             --accept 200,206,429
+            --exclude 'makerworld\.com'
             --max-retries 2
             --timeout 30
             readme.md readme.zh-CN.md contributing.md code-of-conduct.md

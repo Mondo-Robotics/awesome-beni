@@ -26,6 +26,17 @@
 - [Beni 小游戏](https://beni-coinhunter.mondorobotics.com/) - 三个浏览器小游戏：Coin Hunter、Hold Your Ground 与 Tail Snap Tag。
 - [Beni 3D](https://github.com/vinaybothra/beni-3d-web) - 社区用 Three.js 纯代码搭出的 Beni 模型，同一页面还带一个跑酷小游戏。
 
+## 3D 模型
+
+- [Beni Parts](https://makerworld.com/en/collections/37985353-beni-parts) - 持续更新的 Beni 可打印耳朵与替换件合集。
+- [机械翼耳](https://makerworld.com/en/models/3456752-beni-robot-mecha-wing-ears-mondo-robotics) - 后掠翼造型配分层机械细节，左右镜像，沿用原装螺丝安装。
+- [滑板耳](https://makerworld.com/en/models/3464146-beni-robot-skateboard-ears-mondo-robotics) - 迷你滑板板面造型，底座做成轮子，可平放或侧放打印。
+- [BD-1 耳](https://makerworld.com/en/models/3456631-beni-robot-bd-1-inspired-ears) - 参考 BD-1 机器人头部细节设计的耳朵，已做左右镜像。
+- [瓦力面罩](https://makerworld.com/en/models/3608076-wall-e-face-guard-for-mondorobotics-beni) - TPU 打印的瓦力眼睛面板，同时替 Beni 挡住镜头正面。
+- [电池保护板](https://makerworld.com/en/models/3480093-beni-robot-battery-protection-plate) - 电池盖替换件，另有适配充电底座的版本。
+- [GoPro 支架](https://makerworld.com/en/models/3396901-gopro-mount-for-mondo-robotics-beni-robot) - 头部转接件，四个版本，可挂运动相机或全景相机。
+- [低成本复刻](https://makerworld.com/en/models/3715214-low-cost-replica-of-the-beni-wheeled-legged-robot) - 用 ESP32-S3 和现成舵机做的可打印轮足复刻版。
+
 ## 贡献
 
 欢迎提交 PR。动手前请先读 [contributing.md](contributing.md)：每条只占一行，链接配一句说明，讲清它为什么值得收录。本项目遵循 [Contributor Covenant](code-of-conduct.md)。
