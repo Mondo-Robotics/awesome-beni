@@ -28,13 +28,36 @@
 
 ## 3D models
 
-- [Beni Parts](https://makerworld.com/en/collections/37985353-beni-parts) - Growing collection of printable ears and replacement parts for Beni.
-- [Mecha Wing Ears](https://makerworld.com/en/models/3456752-beni-robot-mecha-wing-ears-mondo-robotics) - Swept-back wing ears with layered mechanical detail, mirrored and mounted with the stock screws.
-- [Skateboard Ears](https://makerworld.com/en/models/3464146-beni-robot-skateboard-ears-mondo-robotics) - Mini skateboard-deck ears on wheel-shaped mounts, printable flat or on edge.
-- [BD-1 Ears](https://makerworld.com/en/models/3456631-beni-robot-bd-1-inspired-ears) - Droid-inspired ears modelled after the BD-1 companion, supplied as a mirrored pair.
-- [Wall-E Face Guard](https://makerworld.com/en/models/3608076-wall-e-face-guard-for-mondorobotics-beni) - TPU eye plate that gives Beni a WALL-E face while shielding the camera front.
+### Official
+
+- [Beni](https://makerworld.com/en/models/3497496-beni) - Official 3D model of the robot, released by Mondo Robotics for anyone to print.
+- [Beni Protector](https://makerworld.com/en/models/3501768-beni-protector) - Protective plates from Mondo that take the scratches instead of the shell.
+
+### Ears
+
+- [Beni Parts](https://makerworld.com/en/collections/37985353-beni-parts) - Maker-maintained collection of printable ears and replacement parts.
+- [Mecha Wing Ears](https://makerworld.com/en/models/3456752-beni-robot-mecha-wing-ears-mondo-robotics) - Swept-back wings with layered mechanical detail, mirrored and mounted with the stock screws.
+- [Hermes Wing Ear](https://makerworld.com/en/models/3452473-beni-robot-hermes-wing-ear-mondo-robotics) - Layered feather wings with rounded edges, meant to print in TPU for flex.
+- [Skateboard Ears](https://makerworld.com/en/models/3464146-beni-robot-skateboard-ears-mondo-robotics) - Mini deck shapes on wheel-style mounts, printable flat or on edge.
+- [BD-1 Ears](https://makerworld.com/en/models/3456631-beni-robot-bd-1-inspired-ears) - Droid-inspired shapes modelled after the BD-1 companion, supplied as a mirrored pair.
+- [Flexible Hinged Ears](https://makerworld.com/en/models/3512415-flexible-hinged-ears-for-beni-robot) - Swinging pieces that lock at a chosen height instead of drooping.
+
+### Protection
+
+- [Wall-E Face Guard](https://makerworld.com/en/models/3608076-wall-e-face-guard-for-mondorobotics-beni) - TPU eye plate that gives the robot a Pixar-dumpster face while shielding the camera front.
 - [Battery Protection Plate](https://makerworld.com/en/models/3480093-beni-robot-battery-protection-plate) - Replacement battery cover, also in a version shaped around the charging hub.
+- [Soft Bumper](https://makerworld.com/en/models/3413204-soft-bumper-for-mondo-robotics-beni-mondo-logo) - TPU logo bumper that protects the walls from the robot.
+- [Wheel Cover](https://makerworld.com/en/models/3552275-beni-robot-mondo-robotics-wheel-cover) - Slip-on plastic sleeves that keep the tyres clean and slide into a bag.
+
+### Mounts
+
 - [GoPro Mount](https://makerworld.com/en/models/3396901-gopro-mount-for-mondo-robotics-beni-robot) - Head adapter in four variants for action cameras and 360 cameras.
+- [IKEA SKADIS Holder](https://makerworld.com/en/models/3414160-ikea-skadis-holder-for-beni-mondo-robotics-robot) - Wall holder that parks the robot on a pegboard, with optional locking pins.
+- [Beni Handle](https://makerworld.com/en/models/3490248-beni-handle) - Ear-hook grip for carrying the robot one-handed.
+- [CREE Torch Mount](https://makerworld.com/en/models/3644396-beni-cree-xm-l-t6-torch-mount-22mm-diameter) - Bracket for a 22 mm torch, clamped to the action-camera mount.
+
+### Builds
+
 - [Low-cost Replica](https://makerworld.com/en/models/3715214-low-cost-replica-of-the-beni-wheeled-legged-robot) - Printable wheeled-legged clone built around an ESP32-S3 and off-the-shelf servos.
 
 ## Contributing
