@@ -28,14 +28,37 @@
 
 ## 3D 模型
 
-- [Beni Parts](https://makerworld.com/en/collections/37985353-beni-parts) - 持续更新的 Beni 可打印耳朵与替换件合集。
+### 官方
+
+- [Beni](https://makerworld.com/en/models/3497496-beni) - Mondo Robotics 官方放出的机器人 3D 模型，可直接打印。
+- [Beni Protector](https://makerworld.com/en/models/3501768-beni-protector) - 官方防护板，替机身挨划。
+
+### 耳朵
+
+- [Beni Parts](https://makerworld.com/en/collections/37985353-beni-parts) - 开发者持续维护的可打印耳朵与替换件合集。
 - [机械翼耳](https://makerworld.com/en/models/3456752-beni-robot-mecha-wing-ears-mondo-robotics) - 后掠翼造型配分层机械细节，左右镜像，沿用原装螺丝安装。
-- [滑板耳](https://makerworld.com/en/models/3464146-beni-robot-skateboard-ears-mondo-robotics) - 迷你滑板板面造型，底座做成轮子，可平放或侧放打印。
-- [BD-1 耳](https://makerworld.com/en/models/3456631-beni-robot-bd-1-inspired-ears) - 参考 BD-1 机器人头部细节设计的耳朵，已做左右镜像。
-- [瓦力面罩](https://makerworld.com/en/models/3608076-wall-e-face-guard-for-mondorobotics-beni) - TPU 打印的瓦力眼睛面板，同时替 Beni 挡住镜头正面。
+- [赫尔墨斯翼耳](https://makerworld.com/en/models/3452473-beni-robot-hermes-wing-ear-mondo-robotics) - 三层羽毛状翼片，边缘圆润，建议用 TPU 打印以保留弹性。
+- [滑板耳](https://makerworld.com/en/models/3464146-beni-robot-skateboard-ears-mondo-robotics) - 迷你板面造型配轮式底座，可平放或侧放打印。
+- [BD-1 耳](https://makerworld.com/en/models/3456631-beni-robot-bd-1-inspired-ears) - 参考 BD-1 机器人头部细节设计，已做左右镜像。
+- [灵动铰链耳](https://makerworld.com/en/models/3512415-flexible-hinged-ears-for-beni-robot) - 会随头部动作摆动，也能在设定高度锁住。
+
+### 防护
+
+- [瓦力面罩](https://makerworld.com/en/models/3608076-wall-e-face-guard-for-mondorobotics-beni) - TPU 打印的瓦力眼睛面板，同时替镜头正面挡灰。
 - [电池保护板](https://makerworld.com/en/models/3480093-beni-robot-battery-protection-plate) - 电池盖替换件，另有适配充电底座的版本。
+- [软胶包围](https://makerworld.com/en/models/3413204-soft-bumper-for-mondo-robotics-beni-mondo-logo) - Mondo logo 造型的 TPU 软包围，保护的是墙。
+- [轮罩](https://makerworld.com/en/models/3552275-beni-robot-mondo-robotics-wheel-cover) - 套在轮子上的塑料罩，防脏，也方便塞进包里。
+
+### 挂载
+
 - [GoPro 支架](https://makerworld.com/en/models/3396901-gopro-mount-for-mondo-robotics-beni-robot) - 头部转接件，四个版本，可挂运动相机或全景相机。
-- [低成本复刻](https://makerworld.com/en/models/3715214-low-cost-replica-of-the-beni-wheeled-legged-robot) - 用 ESP32-S3 和现成舵机做的可打印轮足复刻版。
+- [IKEA SKADIS 支架](https://makerworld.com/en/models/3414160-ikea-skadis-holder-for-beni-mondo-robotics-robot) - 把机器人挂上洞洞板的壁挂支架，可加装锁定销。
+- [提手](https://makerworld.com/en/models/3490248-beni-handle) - 挂在耳朵上的提手，方便单手拎走。
+- [手电支架](https://makerworld.com/en/models/3644396-beni-cree-xm-l-t6-torch-mount-22mm-diameter) - 22mm 手电筒夹具，固定在运动相机支架上。
+
+### 整机
+
+- [低成本复刻](https://makerworld.com/en/models/3715214-low-cost-replica-of-the-beni-wheeled-legged-robot) - 用 ESP32-S3 和现成舵机搭的可打印轮足复刻版。
 
 ## 贡献
 
