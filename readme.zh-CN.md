@@ -62,6 +62,6 @@
 
 ## 贡献
 
-欢迎提交 PR。动手前请先读 [contributing.md](contributing.md)：每条只占一行，链接配一句说明，讲清它为什么值得收录。本项目遵循 [Contributor Covenant](code-of-conduct.md)。
+欢迎提交 PR。动手前请先读 [contributing.md](contributing.md)：每条只占一行，链接配一句说明，讲清它为什么值得收录。条目只指向原始页面，作者如不希望被收录，开个 issue 我们就会撤下。本项目遵循 [Contributor Covenant](code-of-conduct.md)。
 
 内容以 [CC0 1.0](license) 发布。

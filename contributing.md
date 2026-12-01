@@ -7,6 +7,12 @@ One repository, one line. Keep it short.
 - A Beni-related open-source project with a public repository and a real license.
 - Nothing that is only a landing page, a closed beta, or a duplicate of an existing entry.
 
+## Inclusion and removal
+
+- Entries link to the project's own page; nothing is hosted, mirrored or redistributed here.
+- Descriptions are written by us in one line. Images, model files and long excerpts from the source are not copied.
+- An author who would rather not be listed, or who wants the wording changed, can open an issue and the entry will be updated or removed.
+
 ## Format
 
 ```markdown

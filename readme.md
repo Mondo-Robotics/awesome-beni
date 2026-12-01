@@ -62,6 +62,6 @@
 
 ## Contributing
 
-Contributions are welcome. Read [contributing.md](contributing.md) first, and keep every entry to a single line with a link and one sentence on why it belongs here. This project follows the [Contributor Covenant](code-of-conduct.md).
+Contributions are welcome. Read [contributing.md](contributing.md) first, and keep every entry to a single line with a link and one sentence on why it belongs here. Entries point at the original page; an author who would rather not be listed can open an issue and the entry comes down. This project follows the [Contributor Covenant](code-of-conduct.md).
 
 Published under [CC0 1.0](license).
