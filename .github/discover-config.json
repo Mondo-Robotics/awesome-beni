@@ -1,0 +1,41 @@
+{
+  "queries": [
+    "beni robot",
+    "mondo robotics beni",
+    "mondo beni",
+    "beni wheel-legged",
+    "beni parkour",
+    "beni sdk mondo",
+    "open-beni port",
+    "beni lz100"
+  ],
+  "skip": [
+    "Mondo-Robotics/Beni-SDK",
+    "Mondo-Robotics/Open-Beni",
+    "Mondo-Robotics/ECHO-G",
+    "Mondo-Robotics/PMT",
+    "Mondo-Robotics/DiT4DiT",
+    "Mondo-Robotics/gamepads",
+    "Mondo-Robotics/awesome-beni",
+    "vinaybothra/beni-3d-web",
+    "drinktoomuchsax/pacer-benithon",
+    "lukaville/nebi",
+    "Witzelfitz/beni-desktop-buddy",
+    "asadm/bipedal1-viewer",
+    "Dnasty007/BT-Robot"
+  ],
+  "deny_keywords": [
+    "jailbreak",
+    "reverse engineer",
+    "reverse-engineer",
+    "teardown",
+    "破解",
+    "越狱",
+    "逆向",
+    "bypass",
+    "exploit",
+    "unlock",
+    "crack"
+  ],
+  "section": "## Projects"
+}
