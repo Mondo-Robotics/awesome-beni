@@ -21,6 +21,11 @@
 - [Beni SDK](https://github.com/Mondo-Robotics/Beni-SDK) - Local-network SDK with a user guide, the 78-protocol reference and HMS fault codes.
 - [Open Beni](https://github.com/Mondo-Robotics/Open-Beni) - Browser racing game with the MuJoCo training source, web client and robot assets behind it.
 
+## Hugging Face
+
+- [Open Beni Space](https://huggingface.co/spaces/mondo-robotics/open-beni) - Hosted build of the racing game, playable straight from the browser.
+- [BENI Parkour](https://huggingface.co/spaces/XueruiWang/beni-parkour) - Build a course and watch the depth-image parkour policy run it live.
+
 ## Online games
 
 - [Beni Games](https://beni-coinhunter.mondorobotics.com/) - Three browser mini-games: Coin Hunter, Hold Your Ground and Tail Snap Tag.
