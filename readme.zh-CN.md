@@ -20,8 +20,8 @@
 
 - [Beni SDK](https://github.com/Mondo-Robotics/Beni-SDK) - 局域网 SDK，含使用指南、78 个协议参考与 HMS 故障码。
 - [Open Beni](https://github.com/Mondo-Robotics/Open-Beni) - 浏览器赛车游戏，以及它背后的 MuJoCo 训练源码、Web 客户端与机器人资产。
+- [OhMyBeni](https://github.com/NJU-SOARLAB/oh-my-beni) - 将 Beni 打造为具身智能体的全栈工具，集成 DeepSeek Harness 语音 Agent、纯 Rust ROS 2 桥接与 3D 驾驶舱，面向 macOS、Linux、iOS 和 Android，可运行于电脑、手机和平板。
 - [BENI_PARKOUR](https://github.com/Xuerui-Wang-oss/BENI_PARKOUR) - 深度图策略，让轮足机器人学会跳跃、爬行和攀爬，跑完障碍赛道。
-- [oh-my-beni](https://github.com/NJU-SOARLAB/oh-my-beni) - 面向这台机器人的 Rust 实时栈：相机 HUD、数字孪生与 ROS 2 桥接。
 
 ## Hugging Face
 

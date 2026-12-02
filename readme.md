@@ -20,8 +20,8 @@
 
 - [Beni SDK](https://github.com/Mondo-Robotics/Beni-SDK) - Local-network SDK with a user guide, the 78-protocol reference and HMS fault codes.
 - [Open Beni](https://github.com/Mondo-Robotics/Open-Beni) - Browser racing game with the MuJoCo training source, web client and robot assets behind it.
+- [OhMyBeni](https://github.com/NJU-SOARLAB/oh-my-beni) - Full-stack toolkit for turning Beni into an embodied AI agent, with DeepSeek Harness voice-agent integration, a pure-Rust ROS 2 bridge and a 3D cockpit running on computers, phones and tablets across macOS, Linux, iOS and Android.
 - [BENI_PARKOUR](https://github.com/Xuerui-Wang-oss/BENI_PARKOUR) - Depth-image policy that teaches the wheel-legged robot to jump, crawl and climb through parkour courses.
-- [oh-my-beni](https://github.com/NJU-SOARLAB/oh-my-beni) - Rust real-time stack with a camera HUD, digital twin and ROS 2 bridge for the robot.
 
 ## Hugging Face
 
