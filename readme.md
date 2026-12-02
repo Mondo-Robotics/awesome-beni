@@ -20,11 +20,13 @@
 
 - [Beni SDK](https://github.com/Mondo-Robotics/Beni-SDK) - Local-network SDK with a user guide, the 78-protocol reference and HMS fault codes.
 - [Open Beni](https://github.com/Mondo-Robotics/Open-Beni) - Browser racing game with the MuJoCo training source, web client and robot assets behind it.
+- [BENI_PARKOUR](https://github.com/Xuerui-Wang-oss/BENI_PARKOUR) - Depth-image policy that teaches the wheel-legged robot to jump, crawl and climb through parkour courses.
+- [oh-my-beni](https://github.com/NJU-SOARLAB/oh-my-beni) - Rust real-time stack with a camera HUD, digital twin and ROS 2 bridge for the robot.
 
 ## Hugging Face
 
 - [Open Beni Space](https://huggingface.co/spaces/mondo-robotics/open-beni) - Hosted build of the racing game, playable straight from the browser.
-- [BENI Parkour](https://huggingface.co/spaces/XueruiWang/beni-parkour) - Build a course and watch the depth-image parkour policy run it live.
+- [BENI Parkour Space](https://huggingface.co/spaces/XueruiWang/beni-parkour) - Build a course and watch the depth-image parkour policy run it live.
 
 ## Online games
 

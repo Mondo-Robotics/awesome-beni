@@ -22,7 +22,9 @@
     "lukaville/nebi",
     "Witzelfitz/beni-desktop-buddy",
     "asadm/bipedal1-viewer",
-    "Dnasty007/BT-Robot"
+    "Dnasty007/BT-Robot",
+    "Samge0/motrixlab-beni",
+    "vjadh07/beni-optical-field-test"
   ],
   "deny_keywords": [
     "jailbreak",

@@ -20,11 +20,13 @@
 
 - [Beni SDK](https://github.com/Mondo-Robotics/Beni-SDK) - 局域网 SDK，含使用指南、78 个协议参考与 HMS 故障码。
 - [Open Beni](https://github.com/Mondo-Robotics/Open-Beni) - 浏览器赛车游戏，以及它背后的 MuJoCo 训练源码、Web 客户端与机器人资产。
+- [BENI_PARKOUR](https://github.com/Xuerui-Wang-oss/BENI_PARKOUR) - 深度图策略，让轮足机器人学会跳跃、爬行和攀爬，跑完障碍赛道。
+- [oh-my-beni](https://github.com/NJU-SOARLAB/oh-my-beni) - 面向这台机器人的 Rust 实时栈：相机 HUD、数字孪生与 ROS 2 桥接。
 
 ## Hugging Face
 
 - [Open Beni Space](https://huggingface.co/spaces/mondo-robotics/open-beni) - 托管版赛车游戏，打开浏览器就能玩。
-- [BENI Parkour](https://huggingface.co/spaces/XueruiWang/beni-parkour) - 自己搭一条赛道，看深度图策略现场跑酷。
+- [BENI Parkour Space](https://huggingface.co/spaces/XueruiWang/beni-parkour) - 自己搭一条赛道，看深度图策略现场跑酷。
 
 ## 在线游戏
 
