@@ -55,7 +55,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          title="Daily discovery: new Beni repositories"
+          title="Daily discovery: new Beni projects"
           {
             echo "GitHub Actions is not allowed to open pull requests in this organisation,"
             echo "so the candidates are listed here instead."
