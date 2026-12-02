@@ -41,7 +41,7 @@ jobs:
           branch: discover/beni-repositories
           base: main
           add-paths: readme.md
-          title: "Discover: new Beni repositories"
+          title: "Discover: new Beni repositories and Spaces"
           commit-message: "Add repositories found by the daily scan"
           body-path: .discover/pr-body.md
           draft: true

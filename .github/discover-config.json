@@ -39,5 +39,12 @@
     "unlock",
     "crack"
   ],
-  "section": "## Projects"
+  "section": "## Projects",
+  "hf_queries": [
+    "beni",
+    "mondo robotics",
+    "open beni",
+    "beni robot"
+  ],
+  "hf_section": "## Hugging Face"
 }
