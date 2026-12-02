@@ -137,7 +137,7 @@ def main() -> int:
         "Found by the daily scan. Descriptions are generated from each repository's own\n"
         "description, so edit them before merging.\n\n"
         + "\n".join(rows)
-        + "\n\nRemove any entry you do not want, then merge or close this PR.\n"
+        + "\n"
     )
     return 0
 

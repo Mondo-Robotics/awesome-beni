@@ -62,7 +62,7 @@ jobs:
             echo
             cat .discover/pr-body.md
             echo
-            echo "Branch with the readme change: \`discover/beni-repositories\`"
+            echo "Review the list, then ask for a pull request from \`discover/beni-repositories\`."
           } > .discover/issue.md
           existing=$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number // empty')
           if [ -n "$existing" ]; then
