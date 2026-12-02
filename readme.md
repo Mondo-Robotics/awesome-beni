@@ -20,8 +20,8 @@
 
 - [Beni SDK](https://github.com/Mondo-Robotics/Beni-SDK) - Local-network SDK with a user guide, the 78-protocol reference and HMS fault codes.
 - [Open Beni](https://github.com/Mondo-Robotics/Open-Beni) - Browser racing game with the MuJoCo training source, web client and robot assets behind it.
-- [OhMyBeni](https://github.com/NJU-SOARLAB/oh-my-beni) - Full-stack toolkit for turning Beni into an embodied AI agent, with DeepSeek Harness voice-agent integration, a pure-Rust ROS 2 bridge and a 3D cockpit running on computers, phones and tablets across macOS, Linux, iOS and Android.
 - [BENI_PARKOUR](https://github.com/Xuerui-Wang-oss/BENI_PARKOUR) - Depth-image policy that teaches the wheel-legged robot to jump, crawl and climb through parkour courses.
+- [oh-my-beni](https://github.com/NJU-SOARLAB/oh-my-beni) - Rust real-time stack with a camera HUD, digital twin and ROS 2 bridge for the robot.
 
 ## Hugging Face
 
@@ -48,6 +48,12 @@
 - [Skateboard Ears](https://makerworld.com/en/models/3464146-beni-robot-skateboard-ears-mondo-robotics) - Mini deck shapes on wheel-style mounts, printable flat or on edge.
 - [BD-1 Ears](https://makerworld.com/en/models/3456631-beni-robot-bd-1-inspired-ears) - Droid-inspired shapes modelled after the BD-1 companion, supplied as a mirrored pair.
 - [Flexible Hinged Ears](https://makerworld.com/en/models/3512415-flexible-hinged-ears-for-beni-robot) - Swinging pieces that lock at a chosen height instead of drooping.
+- [Replacement Ear](https://makerworld.com/en/models/3452300-beni-robot-replacement-ear-mondo-robotics) - Print-in-place copy of the stock ear for when the original tears.
+- [Open Frame Ear](https://makerworld.com/en/models/3452394-beni-robot-open-frame-ear-mondo-robotics) - Lighter open-frame take on the stock ear, with the same mounting holes.
+- [Knob Ear with Lock](https://makerworld.com/en/models/3460772-knob-ear-with-lock-for-mondo-robotics-beni) - Knob-shaped ear with a locking pin so it cannot twist, a handy base for mods.
+- [Lightning Ears](https://makerworld.com/en/models/3466137-beni-robot-lightning-ears-mondo-beni) - Lightning-bolt ears with rounded edges and locating snaps that stop them shifting.
+- [4 Slot Ear Fins](https://makerworld.com/en/models/3614899-4-slot-ear-fins-for-mondo-robotics-beni-robot) - Slotted fins in TPU, paired with PETG position lockers.
+- [Racing Wing](https://makerworld.com/en/models/3613832-racing-wing-for-mondo-robotic-beni) - TPU wing for the head, printed flat at full infill.
 
 ### Protection
 
@@ -55,6 +61,10 @@
 - [Battery Protection Plate](https://makerworld.com/en/models/3480093-beni-robot-battery-protection-plate) - Replacement battery cover, also in a version shaped around the charging hub.
 - [Soft Bumper](https://makerworld.com/en/models/3413204-soft-bumper-for-mondo-robotics-beni-mondo-logo) - TPU logo bumper that protects the walls from the robot.
 - [Wheel Cover](https://makerworld.com/en/models/3552275-beni-robot-mondo-robotics-wheel-cover) - Slip-on plastic sleeves that keep the tyres clean and slide into a bag.
+- [Searchlight Head Case](https://makerworld.com/en/models/3479938-beni-searchlight-head-protective-case) - Helmet-shaped shell that adds a searchlight to the top of the head.
+- [Tire Cover](https://makerworld.com/en/models/3567214-beni-tire-cover) - Slip-on wheel covers, so a dirty robot can go straight into a bag.
+- [Camera Face Protection](https://makerworld.com/en/models/3653384-camera-and-general-face-protection-for-beni-robot) - Face shield for the lens, printed plain or with angry eyes.
+- [Ninja Boy Head Armour](https://makerworld.com/en/models/3604479-ninja-boy-custom-head-armour-for-beni-robot) - Snap-on head armour that needs no supports and takes paint.
 
 ### Mounts
 
@@ -62,6 +72,14 @@
 - [IKEA SKADIS Holder](https://makerworld.com/en/models/3414160-ikea-skadis-holder-for-beni-mondo-robotics-robot) - Wall holder that parks the robot on a pegboard, with optional locking pins.
 - [Beni Handle](https://makerworld.com/en/models/3490248-beni-handle) - Ear-hook grip for carrying the robot one-handed.
 - [CREE Torch Mount](https://makerworld.com/en/models/3644396-beni-cree-xm-l-t6-torch-mount-22mm-diameter) - Bracket for a 22 mm torch, clamped to the action-camera mount.
+- [Ear Mounted Box](https://makerworld.com/en/models/3472636-ear-mounted-box-for-mondo-robotics-beni) - Small box that hangs off one of the ear mounting points.
+- [Front Plate with Tile Holder](https://makerworld.com/en/models/3574444-beni-front-plate-with-tile-sticker-holder) - Replacement front plate with a slot for a round Tile tracker.
+
+### Accessories
+
+- [Ear Thumb Screws](https://makerworld.com/en/models/3466126-ear-thumb-screws-for-mondo-robotics-beni) - Spare ear screws, as thumb screws and with a slot for a driver.
+- [Head Bolt and Thumb Bolt](https://makerworld.com/en/models/3499819-beni-the-robot-head-bolt-and-thumb-bolt) - Replacement head bolts, including a version you can tighten by hand.
+- [Remote Grip](https://makerworld.com/en/models/3561234-mondo-beni-robot-remote-grip-no-modification-handl) - Turns the wristband remote into a handheld grip without modifying it.
 
 ### Builds
 
