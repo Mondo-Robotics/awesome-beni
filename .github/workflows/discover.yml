@@ -7,12 +7,13 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: Only print candidates, do not open a pull request
+        description: Only print candidates, do not open anything
         type: boolean
         default: false
 
 permissions:
   contents: write
+  issues: write
   pull-requests: write
 
 jobs:
@@ -32,7 +33,9 @@ jobs:
         run: python scripts/discover.py
 
       - name: Open draft pull request
+        id: discover_pr
         if: ${{ !inputs.dry_run }}
+        continue-on-error: true
         uses: peter-evans/create-pull-request@v7
         with:
           branch: discover/beni-repositories
@@ -43,3 +46,27 @@ jobs:
           body-path: .discover/pr-body.md
           draft: true
           delete-branch: true
+
+      # The organisation can forbid Actions from opening pull requests. In that
+      # case the branch is still pushed, so file an issue instead and link to it.
+      - name: Report candidates in an issue
+        if: ${{ !inputs.dry_run && steps.discover_pr.outcome == 'failure' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          title="Daily discovery: new Beni repositories"
+          {
+            echo "GitHub Actions is not allowed to open pull requests in this organisation,"
+            echo "so the candidates are listed here instead."
+            echo
+            cat .discover/pr-body.md
+            echo
+            echo "Branch with the readme change: \`discover/beni-repositories\`"
+          } > .discover/issue.md
+          existing=$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body-file .discover/issue.md
+          else
+            gh issue create --title "$title" --body-file .discover/issue.md
+          fi
