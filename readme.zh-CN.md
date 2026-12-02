@@ -21,6 +21,11 @@
 - [Beni SDK](https://github.com/Mondo-Robotics/Beni-SDK) - 局域网 SDK，含使用指南、78 个协议参考与 HMS 故障码。
 - [Open Beni](https://github.com/Mondo-Robotics/Open-Beni) - 浏览器赛车游戏，以及它背后的 MuJoCo 训练源码、Web 客户端与机器人资产。
 
+## Hugging Face
+
+- [Open Beni Space](https://huggingface.co/spaces/mondo-robotics/open-beni) - 托管版赛车游戏，打开浏览器就能玩。
+- [BENI Parkour](https://huggingface.co/spaces/XueruiWang/beni-parkour) - 自己搭一条赛道，看深度图策略现场跑酷。
+
 ## 在线游戏
 
 - [Beni 小游戏](https://beni-coinhunter.mondorobotics.com/) - 三个浏览器小游戏：Coin Hunter、Hold Your Ground 与 Tail Snap Tag。
