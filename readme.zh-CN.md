@@ -20,8 +20,8 @@
 
 - [Beni SDK](https://github.com/Mondo-Robotics/Beni-SDK) - 局域网 SDK，含使用指南、78 个协议参考与 HMS 故障码。
 - [Open Beni](https://github.com/Mondo-Robotics/Open-Beni) - 浏览器赛车游戏，以及它背后的 MuJoCo 训练源码、Web 客户端与机器人资产。
-- [OhMyBeni](https://github.com/NJU-SOARLAB/oh-my-beni) - 将 Beni 打造为具身智能体的全栈工具，集成 DeepSeek Harness 语音 Agent、纯 Rust ROS 2 桥接与 3D 驾驶舱，面向 macOS、Linux、iOS 和 Android，可运行于电脑、手机和平板。
 - [BENI_PARKOUR](https://github.com/Xuerui-Wang-oss/BENI_PARKOUR) - 深度图策略，让轮足机器人学会跳跃、爬行和攀爬，跑完障碍赛道。
+- [oh-my-beni](https://github.com/NJU-SOARLAB/oh-my-beni) - 面向这台机器人的 Rust 实时栈：相机 HUD、数字孪生与 ROS 2 桥接。
 
 ## Hugging Face
 
@@ -48,6 +48,12 @@
 - [滑板耳](https://makerworld.com/en/models/3464146-beni-robot-skateboard-ears-mondo-robotics) - 迷你板面造型配轮式底座，可平放或侧放打印。
 - [BD-1 耳](https://makerworld.com/en/models/3456631-beni-robot-bd-1-inspired-ears) - 参考 BD-1 机器人头部细节设计，已做左右镜像。
 - [灵动铰链耳](https://makerworld.com/en/models/3512415-flexible-hinged-ears-for-beni-robot) - 会随头部动作摆动，也能在设定高度锁住。
+- [补耳](https://makerworld.com/en/models/3452300-beni-robot-replacement-ear-mondo-robotics) - 原装耳朵的打印复刻件，坏耳替换用。
+- [开框耳](https://makerworld.com/en/models/3452394-beni-robot-open-frame-ear-mondo-robotics) - 更轻的开框版本，安装孔位与原装一致。
+- [锁销旋钮耳](https://makerworld.com/en/models/3460772-knob-ear-with-lock-for-mondo-robotics-beni) - 带锁销的旋钮造型，不会自行转动，适合当改造底座。
+- [闪电耳](https://makerworld.com/en/models/3466137-beni-robot-lightning-ears-mondo-beni) - 闪电造型，边缘做圆角，并加了定位卡扣防止移位。
+- [四槽耳鳍](https://makerworld.com/en/models/3614899-4-slot-ear-fins-for-mondo-robotics-beni-robot) - TPU 打印的鳍片，配 PETG 定位件组合使用。
+- [竞速尾翼](https://makerworld.com/en/models/3613832-racing-wing-for-mondo-robotic-beni) - 头部用的 TPU 尾翼，平放满填充打印。
 
 ### 防护
 
@@ -55,6 +61,10 @@
 - [电池保护板](https://makerworld.com/en/models/3480093-beni-robot-battery-protection-plate) - 电池盖替换件，另有适配充电底座的版本。
 - [软胶包围](https://makerworld.com/en/models/3413204-soft-bumper-for-mondo-robotics-beni-mondo-logo) - Mondo logo 造型的 TPU 软包围，保护的是墙。
 - [轮罩](https://makerworld.com/en/models/3552275-beni-robot-mondo-robotics-wheel-cover) - 套在轮子上的塑料罩，防脏，也方便塞进包里。
+- [探照灯头壳](https://makerworld.com/en/models/3479938-beni-searchlight-head-protective-case) - 头盔式外壳，在头顶加了一盏探照灯。
+- [轮胎罩](https://makerworld.com/en/models/3567214-beni-tire-cover) - 套在轮胎上的罩子，玩脏了也能直接收进包。
+- [镜头面罩](https://makerworld.com/en/models/3653384-camera-and-general-face-protection-for-beni-robot) - 保护镜头的面罩，有普通版和「生气眼」版。
+- [忍者头甲](https://makerworld.com/en/models/3604479-ninja-boy-custom-head-armour-for-beni-robot) - 免支撑的卡扣式头甲，可以自行上色。
 
 ### 挂载
 
@@ -62,6 +72,14 @@
 - [IKEA SKADIS 支架](https://makerworld.com/en/models/3414160-ikea-skadis-holder-for-beni-mondo-robotics-robot) - 把机器人挂上洞洞板的壁挂支架，可加装锁定销。
 - [提手](https://makerworld.com/en/models/3490248-beni-handle) - 挂在耳朵上的提手，方便单手拎走。
 - [手电支架](https://makerworld.com/en/models/3644396-beni-cree-xm-l-t6-torch-mount-22mm-diameter) - 22mm 手电筒夹具，固定在运动相机支架上。
+- [耳挂小盒](https://makerworld.com/en/models/3472636-ear-mounted-box-for-mondo-robotics-beni) - 挂在耳安装位上的小盒子。
+- [前面板 + Tile 槽](https://makerworld.com/en/models/3574444-beni-front-plate-with-tile-sticker-holder) - 替换用前面板，带圆形 Tile 定位器卡槽。
+
+### 配件
+
+- [备用耳螺丝](https://makerworld.com/en/models/3466126-ear-thumb-screws-for-mondo-robotics-beni) - 备用耳螺丝，有手拧版和带一字槽版。
+- [头部螺栓](https://makerworld.com/en/models/3499819-beni-the-robot-head-bolt-and-thumb-bolt) - 头部螺栓替换件，含可手拧的版本。
+- [遥控手柄](https://makerworld.com/en/models/3561234-mondo-beni-robot-remote-grip-no-modification-handl) - 把腕带遥控器变成手柄，无需改装。
 
 ### 整机
 
