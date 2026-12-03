@@ -22,6 +22,7 @@
 - [Open Beni](https://github.com/Mondo-Robotics/Open-Beni) - Browser racing game with the MuJoCo training source, web client and robot assets behind it.
 - [OhMyBeni](https://github.com/NJU-SOARLAB/oh-my-beni) - Full-stack toolkit for turning Beni into an embodied AI agent, with DeepSeek Harness voice-agent integration, a pure-Rust ROS 2 bridge and a 3D cockpit running on computers, phones and tablets across macOS, Linux, iOS and Android.
 - [BENI_PARKOUR](https://github.com/Xuerui-Wang-oss/BENI_PARKOUR) - Depth-image policy that teaches the wheel-legged robot to jump, crawl and climb through parkour courses.
+- [Beni@home](https://github.com/kaposon-netizen/Beni-at-home) - Uses a Mac to help Beni photograph family moments, answer spoken questions about what it sees, and find objects it has seen before.
 
 ## Hugging Face
 
