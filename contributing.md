@@ -13,6 +13,12 @@ One repository, one line. Keep it short.
 - Descriptions are written by us in one line. Images, model files and long excerpts from the source are not copied.
 - An author who would rather not be listed, or who wants the wording changed, can open an issue and the entry will be updated or removed.
 
+## Inclusion criteria
+
+Every candidate is checked against the gates and five scores in
+[docs/inclusion-criteria.md](docs/inclusion-criteria.md), and the scores are
+rendered as a radar chart with `python tools/radar.py scores.json`.
+
 ## Format
 
 ```markdown
