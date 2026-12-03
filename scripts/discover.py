@@ -186,7 +186,9 @@ def main() -> int:
         rows.append(("Hugging Face", f"[{title}]({url})", space.get("likes", 0),
                      card.get("license") or "-", (space.get("lastModified") or "")[:10]))
 
+    BODY.parent.mkdir(parents=True, exist_ok=True)
     if not rows:
+        BODY.write_text("No new Beni projects were found by today's scan.\n")
         print("No new candidates.")
         return 0
 
@@ -202,7 +204,7 @@ def main() -> int:
         return 0
 
     README.write_text(updated)
-    BODY.parent.mkdir(parents=True, exist_ok=True)
+    (BODY.parent / "candidates").write_text(f"{len(rows)}\n")
     table = ["| Source | Project | Stars / likes | License | Last update |", "| --- | --- | --- | --- | --- |"]
     table += [f"| {source} | {label} | {stars} | {license_id} | {updated_at} |"
               for source, label, stars, license_id, updated_at in rows]
