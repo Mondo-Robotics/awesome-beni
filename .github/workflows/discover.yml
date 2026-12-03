@@ -34,7 +34,7 @@ jobs:
 
       - name: Open draft pull request
         id: discover_pr
-        if: ${{ !inputs.dry_run }}
+        if: ${{ !inputs.dry_run && hashFiles('.discover/candidates') != '' }}
         continue-on-error: true
         uses: peter-evans/create-pull-request@v7
         with:
@@ -50,7 +50,7 @@ jobs:
       # The organisation can forbid Actions from opening pull requests. In that
       # case the branch is still pushed, so file an issue instead and link to it.
       - name: Report candidates in an issue
-        if: ${{ !inputs.dry_run && steps.discover_pr.outcome == 'failure' }}
+        if: ${{ !inputs.dry_run && hashFiles('.discover/candidates') != '' && steps.discover_pr.outcome == 'failure' }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
