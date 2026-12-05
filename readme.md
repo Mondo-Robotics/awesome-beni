@@ -23,6 +23,7 @@
 - [OhMyBeni](https://github.com/NJU-SOARLAB/oh-my-beni) - Full-stack toolkit for turning Beni into an embodied AI agent, with DeepSeek Harness voice-agent integration, a pure-Rust ROS 2 bridge and a 3D cockpit running on computers, phones and tablets across macOS, Linux, iOS and Android.
 - [BENI_PARKOUR](https://github.com/Xuerui-Wang-oss/BENI_PARKOUR) - Depth-image policy that teaches the wheel-legged robot to jump, crawl and climb through parkour courses.
 - [Beni@home](https://github.com/kaposon-netizen/Beni-at-home) - Uses a Mac to help Beni photograph family moments, answer spoken questions about what it sees, and find objects it has seen before.
+- [Beni-E-ear](https://github.com/foursheepliu/Beni-E-ear) - Wireless FOC-driven motorized ears with built-in microphones, ESP32-S3 firmware and printable Beni-orange shells.
 
 ## Hugging Face
 
