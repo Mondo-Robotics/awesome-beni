@@ -37,7 +37,7 @@
 
 ## 实机游戏
 
-- [Beni Dance 炫舞](https://github.com/Undefinedefity/beni-dance) - 局域网里驱动真机随节拍起舞、空翻、联动 14 颗 RGBW LED 与扬声器，另带 3D 仿真模式练手。
+- [Beni Dance 炫舞](https://github.com/Undefinedefity/beni-dance) - 面向电脑和手机的局域网音乐节奏游戏，可驱动 Beni 随节拍起舞、空翻、联动 14 颗 RGBW LED 与机身扬声器，并内置 3D 仿真模式。
 
 ## 3D 模型
 
