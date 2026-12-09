@@ -33,6 +33,22 @@ Adoption is deliberately the weakest signal for a young ecosystem: the official
 SDK had single-digit stars for months. A low adoption score can still mean
 "include and revisit".
 
+## Where an entry goes
+
+One project, one entry. Pick the section that matches what a reader has to do
+with it:
+
+| Section | Use when |
+| --- | --- |
+| **Projects** | Something you install or run: SDK, firmware, agent stack, training code |
+| **Hugging Face** | A Space or model hosted on Hugging Face, linked as the way to try it |
+| **Browser games** | Playable in a browser with no hardware |
+| **Robot games** | Needs a Beni on the LAN to do anything. A simulation mode alone does not qualify |
+| **3D models** | Printable parts, filed under Official / Ears / Protection / Mounts / Accessories / Builds |
+
+When a project is both a game and ships training code, it stays in **Projects**
+and the playable version is not duplicated in the games sections.
+
 ## Reading the radar
 
 Generate a chart with:

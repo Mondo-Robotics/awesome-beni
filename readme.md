@@ -24,17 +24,20 @@
 - [BENI_PARKOUR](https://github.com/Xuerui-Wang-oss/BENI_PARKOUR) - Depth-image policy that teaches the wheel-legged robot to jump, crawl and climb through parkour courses.
 - [Beni@home](https://github.com/kaposon-netizen/Beni-at-home) - Uses a Mac to help Beni photograph family moments, answer spoken questions about what it sees, and find objects it has seen before.
 - [Beni-E-ear](https://github.com/foursheepliu/Beni-E-ear) - Wireless FOC-driven motorized ears with built-in microphones, ESP32-S3 firmware and printable Beni-orange shells.
-- [Beni Dance](https://github.com/Undefinedefity/beni-dance) - LAN rhythm-dancing web game for PC and mobile that drives Beni's moves, flips, 14 RGBW LEDs and onboard speaker, with a built-in 3D simulation mode.
 
 ## Hugging Face
 
 - [Open Beni Space](https://huggingface.co/spaces/mondo-robotics/open-beni) - Hosted build of the racing game, playable straight from the browser.
 - [BENI Parkour Space](https://huggingface.co/spaces/XueruiWang/beni-parkour) - Build a course and watch the depth-image parkour policy run it live.
 
-## Online games
+## Browser games
 
 - [Beni Games](https://beni-coinhunter.mondorobotics.com/) - Three browser mini-games: Coin Hunter, Hold Your Ground and Tail Snap Tag.
 - [Beni 3D](https://github.com/vinaybothra/beni-3d-web) - Community-built Three.js model of Beni, with an endless-runner game on the same page.
+
+## Robot games
+
+- [Beni Dance](https://github.com/Undefinedefity/beni-dance) - Rhythm game that drives the real robot over the LAN, with a 3D simulation mode for practice.
 
 ## 3D models
 

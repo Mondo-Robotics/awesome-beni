@@ -24,17 +24,20 @@
 - [BENI_PARKOUR](https://github.com/Xuerui-Wang-oss/BENI_PARKOUR) - 深度图策略，让轮足机器人学会跳跃、爬行和攀爬，跑完障碍赛道。
 - [Beni@home 小贝在家](https://github.com/kaposon-netizen/Beni-at-home) - 借助 Mac，让 Beni 拍摄家庭生活片段、用语音回答眼前场景的问题，并查找先前巡看时见过的物品。
 - [Beni-E-ear](https://github.com/foursheepliu/Beni-E-ear) - 无线 FOC 驱动的电动耳朵，内置麦克风、ESP32-S3 固件与 Beni 橙可打印外壳。
-- [Beni Dance 炫舞](https://github.com/Undefinedefity/beni-dance) - 面向电脑和手机的局域网音乐节奏游戏，可驱动 Beni 随节拍起舞、空翻、联动 14 颗 RGBW LED 与机身扬声器，并内置 3D 仿真模式。
 
 ## Hugging Face
 
 - [Open Beni Space](https://huggingface.co/spaces/mondo-robotics/open-beni) - 托管版赛车游戏，打开浏览器就能玩。
 - [BENI Parkour Space](https://huggingface.co/spaces/XueruiWang/beni-parkour) - 自己搭一条赛道，看深度图策略现场跑酷。
 
-## 在线游戏
+## 浏览器游戏
 
 - [Beni 小游戏](https://beni-coinhunter.mondorobotics.com/) - 三个浏览器小游戏：Coin Hunter、Hold Your Ground 与 Tail Snap Tag。
 - [Beni 3D](https://github.com/vinaybothra/beni-3d-web) - 社区用 Three.js 纯代码搭出的 Beni 模型，同一页面还带一个跑酷小游戏。
+
+## 实机游戏
+
+- [Beni Dance 炫舞](https://github.com/Undefinedefity/beni-dance) - 局域网里驱动真机随节拍起舞、空翻、联动 14 颗 RGBW LED 与扬声器，另带 3D 仿真模式练手。
 
 ## 3D 模型
 
