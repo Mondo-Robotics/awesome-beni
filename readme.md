@@ -24,6 +24,7 @@
 - [BENI_PARKOUR](https://github.com/Xuerui-Wang-oss/BENI_PARKOUR) - Depth-image policy that teaches the wheel-legged robot to jump, crawl and climb through parkour courses.
 - [Beni@home](https://github.com/kaposon-netizen/Beni-at-home) - Uses a Mac to help Beni photograph family moments, answer spoken questions about what it sees, and find objects it has seen before.
 - [Beni-E-ear](https://github.com/foursheepliu/Beni-E-ear) - Wireless FOC-driven motorized ears with built-in microphones, ESP32-S3 firmware and printable Beni-orange shells.
+- [Beni Dance](https://github.com/Undefinedefity/beni-dance) - LAN rhythm-dancing web game for PC and mobile that drives Beni's moves, flips, 14 RGBW LEDs and onboard speaker, with a built-in 3D simulation mode.
 
 ## Hugging Face
 
