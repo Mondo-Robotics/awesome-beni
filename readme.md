@@ -57,6 +57,7 @@
 - [Lightning Ears](https://makerworld.com/en/models/3466137-beni-robot-lightning-ears-mondo-beni) - Lightning-bolt ears with rounded edges and locating snaps that stop them shifting.
 - [4 Slot Ear Fins](https://makerworld.com/en/models/3614899-4-slot-ear-fins-for-mondo-robotics-beni-robot) - Slotted fins in TPU, paired with PETG position lockers.
 - [Racing Wing](https://makerworld.com/en/models/3613832-racing-wing-for-mondo-robotic-beni) - TPU wing for the head, printed flat at full infill.
+- [Ear Wings](https://makerworld.com/en/models/3776265-ear-wings-for-the-mondo-robotics-beni-robot) - Thor-style wings printed in TPU, with PETG locating pegs.
 
 ### Protection
 
@@ -77,6 +78,7 @@
 - [CREE Torch Mount](https://makerworld.com/en/models/3644396-beni-cree-xm-l-t6-torch-mount-22mm-diameter) - Bracket for a 22 mm torch, clamped to the action-camera mount.
 - [Ear Mounted Box](https://makerworld.com/en/models/3472636-ear-mounted-box-for-mondo-robotics-beni) - Small box that hangs off one of the ear mounting points.
 - [Front Plate with Tile Holder](https://makerworld.com/en/models/3574444-beni-front-plate-with-tile-sticker-holder) - Replacement front plate with a slot for a round Tile tracker.
+- [Snap-on Accessory Mount](https://makerworld.com/en/models/3776358-snap-on-accessory-mount-for-the-beni-robot) - Dovetail mount that replaces the ear pieces and takes accessories on a flex latch.
 
 ### Accessories
 

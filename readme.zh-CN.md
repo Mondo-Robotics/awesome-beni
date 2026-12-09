@@ -57,6 +57,7 @@
 - [闪电耳](https://makerworld.com/en/models/3466137-beni-robot-lightning-ears-mondo-beni) - 闪电造型，边缘做圆角，并加了定位卡扣防止移位。
 - [四槽耳鳍](https://makerworld.com/en/models/3614899-4-slot-ear-fins-for-mondo-robotics-beni-robot) - TPU 打印的鳍片，配 PETG 定位件组合使用。
 - [竞速尾翼](https://makerworld.com/en/models/3613832-racing-wing-for-mondo-robotic-beni) - 头部用的 TPU 尾翼，平放满填充打印。
+- [雷神翅膀耳](https://makerworld.com/en/models/3776265-ear-wings-for-the-mondo-robotics-beni-robot) - 雷神风格的翼片，TPU 打印翼身、PETG 打印定位销。
 
 ### 防护
 
@@ -77,6 +78,7 @@
 - [手电支架](https://makerworld.com/en/models/3644396-beni-cree-xm-l-t6-torch-mount-22mm-diameter) - 22mm 手电筒夹具，固定在运动相机支架上。
 - [耳挂小盒](https://makerworld.com/en/models/3472636-ear-mounted-box-for-mondo-robotics-beni) - 挂在耳安装位上的小盒子。
 - [前面板 + Tile 槽](https://makerworld.com/en/models/3574444-beni-front-plate-with-tile-sticker-holder) - 替换用前面板，带圆形 Tile 定位器卡槽。
+- [快拆挂载座](https://makerworld.com/en/models/3776358-snap-on-accessory-mount-for-the-beni-robot) - 替换原装耳片的燕尾槽挂载座，附件靠弹性卡扣固定。
 
 ### 配件
 
