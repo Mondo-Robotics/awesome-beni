@@ -24,6 +24,7 @@
 - [BENI_PARKOUR](https://github.com/Xuerui-Wang-oss/BENI_PARKOUR) - 深度图策略，让轮足机器人学会跳跃、爬行和攀爬，跑完障碍赛道。
 - [Beni@home 小贝在家](https://github.com/kaposon-netizen/Beni-at-home) - 借助 Mac，让 Beni 拍摄家庭生活片段、用语音回答眼前场景的问题，并查找先前巡看时见过的物品。
 - [Beni-E-ear](https://github.com/foursheepliu/Beni-E-ear) - 无线 FOC 驱动的电动耳朵，内置麦克风、ESP32-S3 固件与 Beni 橙可打印外壳。
+- [Beni Dance 炫舞](https://github.com/Undefinedefity/beni-dance) - 面向电脑和手机的局域网音乐节奏游戏，可驱动 Beni 随节拍起舞、空翻、联动 14 颗 RGBW LED 与机身扬声器，并内置 3D 仿真模式。
 
 ## Hugging Face
 
