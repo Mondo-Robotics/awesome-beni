@@ -37,7 +37,7 @@
 
 ## Robot games
 
-- [Beni Dance](https://github.com/Undefinedefity/beni-dance) - Rhythm game that drives the real robot over the LAN, with a 3D simulation mode for practice.
+- [Beni Dance](https://github.com/Undefinedefity/beni-dance) - LAN rhythm-dancing web game for PC and mobile that drives Beni's moves, flips, 14 RGBW LEDs and onboard speaker, with a built-in 3D simulation mode.
 
 ## 3D models
 

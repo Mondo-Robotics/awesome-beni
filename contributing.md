@@ -30,6 +30,15 @@ rendered as a radar chart with `python tools/radar.py scores.json`.
 - Put the entry in the projects list, in the order that reads best.
 - Only link documentation inside a repository if the repository itself does not already cover it.
 
+## Respect existing entries
+
+- Do not rewrite a description that someone else contributed. If it needs a
+  change, say so in the pull request or open an issue and let the author decide.
+- The exceptions are factual errors, broken links, or wording that breaks the
+  format rules above. When you fix one, mention it in the pull request.
+- Moving an entry between sections is fine; carrying its description over
+  unchanged is not optional.
+
 ## Before you open a pull request
 
 1. Check that the link resolves and the project still works.
