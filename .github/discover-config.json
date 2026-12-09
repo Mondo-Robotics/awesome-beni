@@ -7,7 +7,11 @@
     "beni parkour",
     "beni sdk mondo",
     "open-beni port",
-    "beni lz100"
+    "beni lz100",
+    "beni dance",
+    "beni game",
+    "beni games",
+    "beni controller"
   ],
   "skip": [
     "Mondo-Robotics/Beni-SDK",
