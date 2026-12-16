@@ -24,6 +24,7 @@
 - [BENI_PARKOUR](https://github.com/Xuerui-Wang-oss/BENI_PARKOUR) - 深度图策略，让轮足机器人学会跳跃、爬行和攀爬，跑完障碍赛道。
 - [Beni@home 小贝在家](https://github.com/kaposon-netizen/Beni-at-home) - 借助 Mac，让 Beni 拍摄家庭生活片段、用语音回答眼前场景的问题，并查找先前巡看时见过的物品。
 - [Beni-E-ear](https://github.com/foursheepliu/Beni-E-ear) - 无线 FOC 驱动的电动耳朵，内置麦克风、ESP32-S3 固件与 Beni 橙可打印外壳。
+- [beni-voice](https://github.com/mmaudet/beni-voice) - 法语和英语语音助手，由旁边的 Mac 运行，通过机器人本体播报回答。
 
 ## Hugging Face
 
@@ -88,6 +89,7 @@
 - [备用耳螺丝](https://makerworld.com/en/models/3466126-ear-thumb-screws-for-mondo-robotics-beni) - 备用耳螺丝，有手拧版和带一字槽版。
 - [头部螺栓](https://makerworld.com/en/models/3499819-beni-the-robot-head-bolt-and-thumb-bolt) - 头部螺栓替换件，含可手拧的版本。
 - [遥控手柄](https://makerworld.com/en/models/3561234-mondo-beni-robot-remote-grip-no-modification-handl) - 把腕带遥控器变成手柄，无需改装。
+- [挂绳遥控器壳](https://makerworld.com/en/models/3829078-beni-remote-case-for-lanyard-mondo-robotics) - 遥控器的挂绳保护壳，不拆壳也能插充电线。
 
 ### 整机
 
