@@ -24,6 +24,7 @@
 - [BENI_PARKOUR](https://github.com/Xuerui-Wang-oss/BENI_PARKOUR) - Depth-image policy that teaches the wheel-legged robot to jump, crawl and climb through parkour courses.
 - [Beni@home](https://github.com/kaposon-netizen/Beni-at-home) - Uses a Mac to help Beni photograph family moments, answer spoken questions about what it sees, and find objects it has seen before.
 - [Beni-E-ear](https://github.com/foursheepliu/Beni-E-ear) - Wireless FOC-driven motorized ears with built-in microphones, ESP32-S3 firmware and printable Beni-orange shells.
+- [beni-voice](https://github.com/mmaudet/beni-voice) - French and English voice assistant that answers aloud through the robot, running on a Mac beside it.
 
 ## Hugging Face
 
@@ -88,6 +89,7 @@
 - [Ear Thumb Screws](https://makerworld.com/en/models/3466126-ear-thumb-screws-for-mondo-robotics-beni) - Spare ear screws, as thumb screws and with a slot for a driver.
 - [Head Bolt and Thumb Bolt](https://makerworld.com/en/models/3499819-beni-the-robot-head-bolt-and-thumb-bolt) - Replacement head bolts, including a version you can tighten by hand.
 - [Remote Grip](https://makerworld.com/en/models/3561234-mondo-beni-robot-remote-grip-no-modification-handl) - Turns the wristband remote into a handheld grip without modifying it.
+- [Remote Case for Lanyard](https://makerworld.com/en/models/3829078-beni-remote-case-for-lanyard-mondo-robotics) - Lanyard case for the remote, with a cut-out that lets the charging cable plug in without taking it off.
 
 ### Builds
 
