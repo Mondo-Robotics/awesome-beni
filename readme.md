@@ -25,6 +25,7 @@
 - [Beni@home](https://github.com/kaposon-netizen/Beni-at-home) - Uses a Mac to help Beni photograph family moments, answer spoken questions about what it sees, and find objects it has seen before.
 - [Beni-E-ear](https://github.com/foursheepliu/Beni-E-ear) - Wireless FOC-driven motorized ears with built-in microphones, ESP32-S3 firmware and printable Beni-orange shells.
 - [beni-voice](https://github.com/mmaudet/beni-voice) - French and English voice assistant that answers aloud through the robot, running on a Mac beside it.
+- [BecomeBeni-AppleVisionPro](https://github.com/drsamdonegan/BecomeBeni-AppleVisionPro) - Apple Vision Pro app that lets you pilot a Beni first-person, looking around with your head and driving with both hands.
 
 ## Hugging Face
 
@@ -46,6 +47,8 @@
 
 - [Beni](https://makerworld.com/en/models/3497496-beni) - Official 3D model of the robot, released by Mondo Robotics for anyone to print.
 - [Beni Protector](https://makerworld.com/en/models/3501768-beni-protector) - Protective plates from Mondo that take the scratches instead of the shell.
+- [Beni Christmas Set](https://makerworld.com/en/models/3831076-beni-christmas-set) - Official holiday accessory set; Mondo advises leaving the head clear of add-ons while using voice interaction.
+- [Beni Back Cover](https://makerworld.com/en/models/3745080-beni-back-cover) - Official STEP model of the back cover, released so owners can print their own shells.
 
 ### Ears
 
@@ -73,6 +76,14 @@
 - [Tire Cover](https://makerworld.com/en/models/3567214-beni-tire-cover) - Slip-on wheel covers, so a dirty robot can go straight into a bag.
 - [Camera Face Protection](https://makerworld.com/en/models/3653384-camera-and-general-face-protection-for-beni-robot) - Face shield for the lens, printed plain or with angry eyes.
 - [Ninja Boy Head Armour](https://makerworld.com/en/models/3604479-ninja-boy-custom-head-armour-for-beni-robot) - Snap-on head armour that needs no supports and takes paint.
+- [Bad Beni Shades – X](https://makerworld.com/en/models/3784408-bad-beni-shades-x) - Clip-on shades with a thin snap lip and no glue or tools, every edge bevelled.
+- [Bad Beni Shades – Slits](https://makerworld.com/en/models/3784413-bad-beni-shades-slits) - Clip-on shades with narrow slits instead of eyes, same snap-on lip.
+- [Bad Beni Shades – Hypno](https://makerworld.com/en/models/3784449-bad-beni-shades-hypno) - Clip-on shades with a hypnotic spiral across the eyes.
+- [Bad Beni Shades – Hypno Rings](https://makerworld.com/en/models/3784450-bad-beni-shades-hypno-rings) - Clip-on shades with concentric hypnotic rings.
+- [Bad Beni Shades – High Volt](https://makerworld.com/en/models/3784455-bad-beni-shades-high-volt) - Clip-on shades with a high-voltage bolt.
+- [Bad Beni Shades – Sketch Eyes](https://makerworld.com/en/models/3845522-bad-beni-shades-sketch-eyes) - Clip-on shades with hand-drawn, slightly wonky square eyes.
+- [Headphones](https://makerworld.com/en/models/3636173-headphones-for-mondorobotics-beni-handle-protect) - TPU headband at full infill with PETG cups and fuzzy-skin cushions, doubling as a handle and head guard.
+- [Johnny 5 Head Protector](https://makerworld.com/en/models/3881744-johnny-5-inspired-beni-head-protector) - Head guard inspired by Johnny 5 from Short Circuit, with honeycomb eye guards, brows and mechanical detail.
 
 ### Mounts
 

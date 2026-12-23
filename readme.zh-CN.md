@@ -25,6 +25,7 @@
 - [Beni@home 小贝在家](https://github.com/kaposon-netizen/Beni-at-home) - 借助 Mac，让 Beni 拍摄家庭生活片段、用语音回答眼前场景的问题，并查找先前巡看时见过的物品。
 - [Beni-E-ear](https://github.com/foursheepliu/Beni-E-ear) - 无线 FOC 驱动的电动耳朵，内置麦克风、ESP32-S3 固件与 Beni 橙可打印外壳。
 - [beni-voice](https://github.com/mmaudet/beni-voice) - 法语和英语语音助手，由旁边的 Mac 运行，通过机器人本体播报回答。
+- [BecomeBeni-AppleVisionPro](https://github.com/drsamdonegan/BecomeBeni-AppleVisionPro) - Apple Vision Pro 应用，用头和双手第一人称遥控 Beni。
 
 ## Hugging Face
 
@@ -46,6 +47,8 @@
 
 - [Beni](https://makerworld.com/en/models/3497496-beni) - Mondo Robotics 官方放出的机器人 3D 模型，可直接打印。
 - [Beni Protector](https://makerworld.com/en/models/3501768-beni-protector) - 官方防护板，替机身挨划。
+- [Beni 圣诞套装](https://makerworld.com/en/models/3831076-beni-christmas-set) - 官方节日配件套装；使用语音交互时建议不在头部加装配件。
+- [Beni 背壳](https://makerworld.com/en/models/3745080-beni-back-cover) - 官方背壳 STEP 模型，方便玩家自己打印外壳。
 
 ### 耳朵
 
@@ -73,6 +76,14 @@
 - [轮胎罩](https://makerworld.com/en/models/3567214-beni-tire-cover) - 套在轮胎上的罩子，玩脏了也能直接收进包。
 - [镜头面罩](https://makerworld.com/en/models/3653384-camera-and-general-face-protection-for-beni-robot) - 保护镜头的面罩，有普通版和「生气眼」版。
 - [忍者头甲](https://makerworld.com/en/models/3604479-ninja-boy-custom-head-armour-for-beni-robot) - 免支撑的卡扣式头甲，可以自行上色。
+- [Bad Beni Shades – X](https://makerworld.com/en/models/3784408-bad-beni-shades-x) - 薄弹性卡扣直接扣在脸上，免胶免工具，边缘全部倒角。
+- [Bad Beni Shades – Slits](https://makerworld.com/en/models/3784413-bad-beni-shades-slits) - 开缝眼款。
+- [Bad Beni Shades – Hypno](https://makerworld.com/en/models/3784449-bad-beni-shades-hypno) - 螺旋催眠图案。
+- [Bad Beni Shades – Hypno Rings](https://makerworld.com/en/models/3784450-bad-beni-shades-hypno-rings) - 同心圆催眠图案。
+- [Bad Beni Shades – High Volt](https://makerworld.com/en/models/3784455-bad-beni-shades-high-volt) - 高压闪电图案。
+- [Bad Beni Shades – Sketch Eyes](https://makerworld.com/en/models/3845522-bad-beni-shades-sketch-eyes) - 手绘风歪斜方眼。
+- [头戴耳机](https://makerworld.com/en/models/3636173-headphones-for-mondorobotics-beni-handle-protect) - TPU 头梁满填充，PETG 耳罩配毛绒耳垫，还能当提手和头部护具。
+- [Johnny 5 头罩](https://makerworld.com/en/models/3881744-johnny-5-inspired-beni-head-protector) - 致敬《霹雳五号》Johnny 5 的头部保护罩，带蜂窝眼罩、眉毛和机械细节。
 
 ### 挂载
 
