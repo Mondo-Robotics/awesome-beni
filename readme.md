@@ -84,6 +84,8 @@
 - [Bad Beni Shades – Sketch Eyes](https://makerworld.com/en/models/3845522-bad-beni-shades-sketch-eyes) - Clip-on shades with hand-drawn, slightly wonky square eyes.
 - [Headphones](https://makerworld.com/en/models/3636173-headphones-for-mondorobotics-beni-handle-protect) - TPU headband at full infill with PETG cups and fuzzy-skin cushions, doubling as a handle and head guard.
 - [Johnny 5 Head Protector](https://makerworld.com/en/models/3881744-johnny-5-inspired-beni-head-protector) - Head guard inspired by Johnny 5 from Short Circuit, with honeycomb eye guards, brows and mechanical detail.
+- [Wall-E Body Cover](https://makerworld.com/en/models/3914669-wall-e-body-cover-for-modorobotics-beni-robot) - Body plate that pairs with the WALL-E eyes, printed in PETG with a colour-ready 3MF.
+- [WALL-E-Style 8-Piece Case Set](https://makerworld.com/en/models/3924883-beni-s-wall-e-style-multicolor-case-8-piece-set) - Eight-part multicolour shell for the earless Beni: shoulders, chest, eyes, head, legs, battery cover and cover plate.
 
 ### Mounts
 
