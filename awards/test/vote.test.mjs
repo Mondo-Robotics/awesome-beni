@@ -63,6 +63,7 @@ test('OAuth, round isolation, voting, tally and session invalidation',async(t)=>
  };
  let voter=42;
  t.mock.method(globalThis,'fetch',async(url,opts)=>{
+   assert.equal(opts.redirect,'manual');
    if(url==='https://github.com/login/oauth/access_token'){
      assert.equal(opts.body.get('redirect_uri'),site);
      assert.ok(opts.body.get('code_verifier'));
@@ -140,4 +141,32 @@ test('The 2026 shortlist groups variations and excludes pending and reserve proj
      assert.equal(valid(draft,true),false);
    }
  }
+});
+
+test('Worker OAuth requests never follow redirects or create a session from one',async(t)=>{
+ const env={DB:database(),GITHUB_CLIENT_SECRET:'local-test-only'};
+ const attempt=()=>{
+   const body=JSON.stringify({code:'a'.repeat(20),verifier:'b'.repeat(43)});
+   return api.fetch(new Request('https://example.org/session',{method:'POST',body,
+     headers:{origin,'content-type':'application/json','content-length':String(body.length)}
+   }),env);
+ };
+ let atToken=true;
+ const calls=[];
+ t.mock.method(globalThis,'fetch',async(url,opts)=>{
+   calls.push([url,opts.redirect]);
+   if(!atToken && url==='https://github.com/login/oauth/access_token'){
+     return Response.json({access_token:'local-test-only'});
+   }
+   return Response.redirect('https://example.org/unexpected',302);
+ });
+ assert.equal((await attempt()).status,502);
+ atToken=false;
+ assert.equal((await attempt()).status,401);
+ assert.deepEqual(calls,[
+   ['https://github.com/login/oauth/access_token','manual'],
+   ['https://github.com/login/oauth/access_token','manual'],
+   ['https://api.github.com/user','manual']
+ ]);
+ assert.equal(env.DB.prepare('SELECT count(*) AS n FROM sessions').first().n,0);
 });
