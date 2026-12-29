@@ -1,0 +1,1 @@
+{"compilerOptions":{"strict":true,"skipLibCheck":true,"target":"ES2022","module":"ESNext","allowImportingTsExtensions":true,"moduleResolution":"Bundler","allowSyntheticDefaultImports":true,"resolveJsonModule":true,"jsx":"react-jsx"},"include":["app/**/*"]}
