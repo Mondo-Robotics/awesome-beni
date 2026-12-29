@@ -242,6 +242,11 @@ function EntryView({
   return (
     <>
       <h2>{t(p.zh, p.en)}</h2>
+      {p.id === "christmas" && (
+        <p className="caption">
+          {t("MONDO Robotics 官方作品", "Official entry by MONDO Robotics")}
+        </p>
+      )}
       <div className="large">
         {p.id === "replica" ? (
           <video
@@ -404,8 +409,8 @@ function Rules({ t }: { t: Locale }) {
       <h2>{t("评选规则", "Voting rules")}</h2>
       <p className="callout">
         {t(
-          "2026 试投 · 5 个奖项，27 件入围作品。正式投票尚未开启，试投结果不计入正式评选。",
-          "2026 trial · 5 awards, 27 nominees. Official voting has not opened. Trial ballots do not count toward the awards.",
+          "2026 试投 · 5 个奖项，28 件入围作品。正式投票尚未开启，试投结果不计入正式评选。",
+          "2026 trial · 5 awards, 28 nominees. Official voting has not opened. Trial ballots do not count toward the awards.",
         )}
       </p>
       <div className="rules">
@@ -416,8 +421,8 @@ function Rules({ t }: { t: Locale }) {
             Awesome Beni
           </Out>
           {t(
-            " 收录的社区项目。每奖入围数不限，同一作品只参加一项。同一作者的独立作品可以分别入围，系列换款合为一票。点封面看原作，点作者看更多作品。",
-            " community projects. There is no fixed shortlist size. Each project enters one category. A creator may enter distinct projects. Variants share one spot. Open a cover for source material or a creator for more work.",
+            " 收录的项目。本轮有 27 件社区作品和 1 件官方作品，前两轮的草稿和选票均不带入。每奖入围数不限，同一作品只参加一项。同一作者的独立作品可以分别入围，系列换款合为一票。点封面看原作，点作者看更多作品。",
+            " projects. This round includes 27 community projects and one official entry. Earlier drafts and ballots stay separate. There is no fixed shortlist size. Each project enters one category. A creator may enter distinct projects. Variants share one spot. Open a cover for source material or a creator for more work.",
           )}
         </p>
         <h3>{t("怎么投票？", "How do I vote?")}</h3>
@@ -724,7 +729,7 @@ export default function Awards({
             </h1>
             <div className="intro">
               <span>{t("试投版", "TRIAL")}</span>
-              {t("5 个奖项 · 27 件入围", "5 awards · 27 nominees")}
+              {t("5 个奖项 · 28 件入围", "5 awards · 28 nominees")}
             </div>
           </div>
         </section>
@@ -845,6 +850,9 @@ export default function Awards({
                   }}
                 >
                   <Art t={t} item={p} />
+                  {p.id === "christmas" && (
+                    <span className="tag">{t("官方作品", "Official")}</span>
+                  )}
                   {p.variants.length > 0 && (
                     <span className="tag">{t("6 款镜片", "6 designs")}</span>
                   )}
