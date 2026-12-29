@@ -20,15 +20,16 @@ async function signIn(data,env) {
   if(typeof code!=='string' || !/^[a-zA-Z0-9_-]{8,200}$/.test(code) ||
     typeof verifier!=='string'||!/^[a-zA-Z0-9_-]{43,128}$/.test(verifier)) return error(400,'bad-code');
   const headers={'Accept':'application/json','User-Agent':'Awesome-Beni-Awards'};
+  // Workers support manual redirects. Both requests reject any non-2xx response.
   const response=await fetch('https://github.com/login/oauth/access_token',{
-    method:'POST',headers,redirect:'error',body:new URLSearchParams({
+    method:'POST',headers,redirect:'manual',body:new URLSearchParams({
       client_id:clientId,client_secret:env.GITHUB_CLIENT_SECRET,code,code_verifier:verifier,redirect_uri:site
     })
   });
   if(!response.ok) return error(502,'github-unavailable');
   const grant=await response.json();
   if(!grant.access_token) return error(401,'sign-in-failed');
-  const identity=await fetch('https://api.github.com/user',{redirect:'error',headers:{
+  const identity=await fetch('https://api.github.com/user',{redirect:'manual',headers:{
     ...headers,Authorization:'Bearer '+grant.access_token
   }});
   if(!identity.ok) return error(401,'invalid-identity');
