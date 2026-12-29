@@ -16,16 +16,44 @@ function database(){
  }, batch:queries=>queries.map(q=>q.run())};
 }
 const origin=new URL(site).origin;
-const answers=['skate','none','skip','snap','voice'].map(pick=>({pick,reason:''}));
-test('five independent categories, skips excluded, ties do not win',()=>{
- assert.equal(categories.length,5);
- assert.equal(new Set(categories.flatMap(c=>c.entries.map(e=>e.id))).size,15);
+const first=categories.map(c=>({pick:c.entries[0].id,reason:''}));
+const answers=structuredClone(first);
+answers[1].pick='none';
+answers[2].pick='skip';
+const priorRound='abas-2026-trial-1';
+const ballot='ballot?round='+round;
+const results=ballot+'&view=tally';
+
+test('V2 categories allow their own entries and keep No Award at the end',()=>{
+ assert.equal(round,'abas-2026-trial-2');
+ assert.deepEqual(categories.map(c=>c.entries.length),[7,2,6,8,4]);
+ const ids=categories.flatMap(c=>c.entries.map(e=>e.id));
+ assert.equal(new Set(ids).size,ids.length);
+ assert.ok(ids.every(id=>id && !['none','skip'].includes(id)));
+ for(const [i,{entries}] of categories.entries()){
+   const sample=structuredClone(first);
+   for(const [j,entry] of entries.entries()){
+     sample[i].pick=entry.id;
+     assert.ok(valid(sample));
+     const section=count([sample])[i];
+     assert.equal(section.winner,j);
+     assert.equal(section.votes.length,entries.length+1);
+   }
+   sample[i].pick='none';
+   assert.equal(count([sample])[i].winner,entries.length);
+   sample[i].pick=categories[(i+1)%categories.length].entries[0].id;
+   assert.equal(valid(sample),false);
+ }
+});
+test('skips excluded, No Award counts, ties do not win',()=>{
  assert.ok(valid(answers));assert.ok(!valid(answers.slice(1)));
  const a=structuredClone(answers);a[0].pick='none';
  const t=count([answers,a]);
- assert.equal(t[0].winner,-1);assert.equal(t[1].winner,3);assert.equal(t[2].total,0);
+ assert.equal(t[0].winner,-1);assert.equal(t[0].total,2);
+ assert.equal(t[1].winner,categories[1].entries.length);assert.equal(t[1].total,2);
+ assert.equal(t[2].total,0);assert.equal(t[2].winner,-1);
 });
-test('OAuth, voting, tally and session invalidation',async(t)=>{
+test('OAuth, round isolation, voting, tally and session invalidation',async(t)=>{
  const env={DB:database(),GITHUB_CLIENT_SECRET:'for-local-tests-only'};
  const call=(path,method='GET',data,token,source=origin)=>{
    const body=data===undefined?undefined:JSON.stringify(data);
@@ -45,26 +73,71 @@ test('OAuth, voting, tally and session invalidation',async(t)=>{
    return Response.json({id:voter,login:'user'+voter});
  });
  const login=async()=>(await (await call('session','POST',{code:'a'.repeat(20),verifier:'a'.repeat(43)})).json()).session;
- assert.equal((await call('health')).status,200);
+ assert.deepEqual(await (await call('health')).json(),{ready:true,round});
  assert.equal((await call('ballot')).status,401);
  const sid=await login();assert.ok(sid);
- assert.equal((await call('ballot','GET',undefined,sid,'https://example.org')).status,403);
+ assert.equal((await call(ballot,'GET',undefined,sid,'https://example.org')).status,403);
  const cast=(a,p=0,s=sid,r=round)=>call('ballot','POST',{answers:a,previous:p,round:r},s);
- const tally=async()=>(await (await call('ballot?view=tally','GET',undefined,sid)).json()).tally;
- assert.equal((await call('ballot?view=tally','GET',undefined,sid)).status,403);
+ const read=(path,s=sid)=>call(path,'GET',undefined,s);
+ const tally=async()=>(await (await read(results)).json()).tally;
+ // An existing V1 ballot neither grants access to the V2 tally nor pre-fills its form.
+ env.DB.prepare('INSERT INTO ballots VALUES(?,?,?,?)').bind(priorRound,String(voter),JSON.stringify(first),11).run();
+ const fresh=await read(ballot);
+ assert.equal(fresh.headers.get('X-Ballot-Round'),round);
+ assert.equal(fresh.headers.get('Access-Control-Expose-Headers'),'X-Ballot-Round');
+ assert.deepEqual(await fresh.json(),{saved:null});
+ assert.equal((await read(results)).status,403);
+ assert.equal((await cast(answers,11,sid,priorRound)).status,403);
  assert.equal((await cast(answers,0,sid,'live')).status,403);
  assert.equal((await cast(answers.map(()=>({pick:'skip',reason:''})))).status,400);
  assert.equal((await cast(answers.toReversed())).status,400);
  const saved=await (await cast(answers)).json();assert.ok(saved.updated);
+ assert.deepEqual(await (await read(ballot)).json(),{saved});
+ assert.deepEqual(await tally(),count([answers]));
+ for(const path of ['ballot','ballot?view=tally','ballot?round='+priorRound,'ballot?round='+priorRound+'&view=tally',results+'&round='+priorRound]){
+   const stale=await read(path);
+   assert.equal(stale.status,403);
+   assert.deepEqual(await stale.json(),{error:'round-closed'});
+ }
+ assert.equal((await cast(first,saved.updated,sid,priorRound)).status,403);
  assert.equal((await cast(answers)).status,409);
- const edit=structuredClone(answers);edit[0].pick='motor';edit[0].reason='好看';
+ const edit=categories.map(c=>({pick:c.entries.at(-1).id,reason:''}));
+ edit[0].reason='好看';
  assert.equal((await cast(edit,saved.updated,await login())).status,200);
  assert.equal((await cast(answers,saved.updated)).status,409);
  assert.deepEqual(await tally(),count([edit]));
  voter=43;const other=await login();
- assert.deepEqual(await (await call('ballot','GET',undefined,other)).json(),{saved:null});
+ assert.deepEqual(await (await read(ballot,other)).json(),{saved:null});
+ assert.equal((await read(results,other)).status,403);
  assert.equal((await cast(answers,0,other)).status,200);
  assert.deepEqual(await tally(),count([edit,answers]));
  assert.equal((await call('session','DELETE',undefined,sid)).status,200);
- assert.equal((await call('ballot','GET',undefined,sid)).status,401);
+ assert.equal((await read(ballot)).status,401);
+ assert.equal(env.DB.prepare('SELECT updated FROM ballots WHERE round=? AND voter=?').bind(priorRound,'42').first().updated,11);
+});
+
+test('The 2026 shortlist groups variations and excludes pending and reserve projects',()=>{
+ const entries=categories.flatMap(c=>c.entries);
+ assert.equal(new Set(entries.map(e=>e.profile)).size,17);
+ assert.ok(entries.every(e=>e.author && e.handle && e.profile && (e.image || e.readme)));
+ const models=categories.map(c=>c.entries.map(e=>Number(e.url.match(/models\/(\d+)/)?.[1]) || e.handle));
+ assert.deepEqual(models,[
+   [3456752,3452473,3464146,3456631,3512415,3466137,3776265],
+   ['NJU-SOARLAB',3715214],
+   [3924883,3881744,3604479,3784408,3636173,3613832],
+   [3413204,3776358,3561234,3414160,3396901,3490248,3829078,3479938],
+   ['kaposon-netizen','Xuerui-Wang-oss','Undefinedefity','mmaudet']
+ ]);
+ const series=entries.filter(e=>e.variants.length);
+ assert.equal(series.length,1);
+ assert.deepEqual(series[0].variants.map(v=>Number(v.url.match(/models\/(\d+)/)[1])),
+   [3784408,3784413,3784449,3784450,3784455,3845522]);
+ assert.equal(new Set(series[0].variants.map(v=>v.image)).size,6);
+ for(const id of ['motor','vision','armor','3784413','3614899','3574444']){
+   for(const i of categories.keys()){
+     const draft=structuredClone(first);
+     draft[i].pick=id;
+     assert.equal(valid(draft,true),false);
+   }
+ }
 });

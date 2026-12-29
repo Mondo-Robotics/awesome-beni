@@ -4,6 +4,7 @@ const origin = new URL(site).origin;
 const reply = (body,status=200) => Response.json(body, {status,headers:{
   'Content-Security-Policy':"default-src 'none'; frame-ancestors 'none'",
   'Cache-Control':'private, no-store', 'X-Content-Type-Options':'nosniff',
+  'Access-Control-Expose-Headers':'X-Ballot-Round', 'X-Ballot-Round':round,
   'Access-Control-Allow-Origin': origin, 'Vary':'Origin',
   'Access-Control-Allow-Methods':'GET, POST, DELETE, OPTIONS',
   'Access-Control-Allow-Headers':'Authorization, Content-Type', 'Access-Control-Max-Age':'600'
@@ -85,6 +86,8 @@ async function handle(req,env) {
   }
   if(pathname!=='/ballot')return error(405,'method');
   if(req.method==='GET'){
+    const rounds=searchParams.getAll('round');
+    if(rounds.length!==1 || rounds[0]!==round)return error(403,'round-closed');
     const current=await db.prepare('SELECT answers,updated FROM ballots WHERE round=? AND voter=?').bind(round,voter).first();
     if(searchParams.get('view')==='tally'){
       if(!current||!round.includes('-trial-'))return error(403,'tally-hidden');
