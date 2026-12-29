@@ -20,13 +20,13 @@ const first=categories.map(c=>({pick:c.entries[0].id,reason:''}));
 const answers=structuredClone(first);
 answers[1].pick='none';
 answers[2].pick='skip';
-const priorRound='abas-2026-trial-1';
+const priorRounds=['abas-2026-trial-1','abas-2026-trial-2'];
 const ballot='ballot?round='+round;
 const results=ballot+'&view=tally';
 
-test('V2 categories allow their own entries and keep No Award at the end',()=>{
- assert.equal(round,'abas-2026-trial-2');
- assert.deepEqual(categories.map(c=>c.entries.length),[7,2,6,8,4]);
+test('V3 categories allow their own entries and keep No Award at the end',()=>{
+ assert.equal(round,'abas-2026-trial-3');
+ assert.deepEqual(categories.map(c=>c.entries.length),[9,2,5,8,4]);
  const ids=categories.flatMap(c=>c.entries.map(e=>e.id));
  assert.equal(new Set(ids).size,ids.length);
  assert.ok(ids.every(id=>id && !['none','skip'].includes(id)));
@@ -81,26 +81,31 @@ test('OAuth, round isolation, voting, tally and session invalidation',async(t)=>
  const cast=(a,p=0,s=sid,r=round)=>call('ballot','POST',{answers:a,previous:p,round:r},s);
  const read=(path,s=sid)=>call(path,'GET',undefined,s);
  const tally=async()=>(await (await read(results)).json()).tally;
- // An existing V1 ballot neither grants access to the V2 tally nor pre-fills its form.
- env.DB.prepare('INSERT INTO ballots VALUES(?,?,?,?)').bind(priorRound,String(voter),JSON.stringify(first),11).run();
+ // Neither earlier trial grants access to the V3 tally or pre-fills the new form.
+ for(const priorRound of priorRounds){
+   env.DB.prepare('INSERT INTO ballots VALUES(?,?,?,?)').bind(priorRound,String(voter),JSON.stringify(first),11).run();
+   assert.equal((await cast(answers,11,sid,priorRound)).status,403);
+ }
  const fresh=await read(ballot);
  assert.equal(fresh.headers.get('X-Ballot-Round'),round);
  assert.equal(fresh.headers.get('Access-Control-Expose-Headers'),'X-Ballot-Round');
  assert.deepEqual(await fresh.json(),{saved:null});
  assert.equal((await read(results)).status,403);
- assert.equal((await cast(answers,11,sid,priorRound)).status,403);
  assert.equal((await cast(answers,0,sid,'live')).status,403);
  assert.equal((await cast(answers.map(()=>({pick:'skip',reason:''})))).status,400);
  assert.equal((await cast(answers.toReversed())).status,400);
  const saved=await (await cast(answers)).json();assert.ok(saved.updated);
  assert.deepEqual(await (await read(ballot)).json(),{saved});
  assert.deepEqual(await tally(),count([answers]));
- for(const path of ['ballot','ballot?view=tally','ballot?round='+priorRound,'ballot?round='+priorRound+'&view=tally',results+'&round='+priorRound]){
+ const stalePaths=priorRounds.flatMap(r=>['ballot?round='+r,'ballot?round='+r+'&view=tally',results+'&round='+r]);
+ for(const path of ['ballot','ballot?view=tally',...stalePaths]){
    const stale=await read(path);
    assert.equal(stale.status,403);
    assert.deepEqual(await stale.json(),{error:'round-closed'});
  }
- assert.equal((await cast(first,saved.updated,sid,priorRound)).status,403);
+ for(const priorRound of priorRounds){
+   assert.equal((await cast(first,saved.updated,sid,priorRound)).status,403);
+ }
  assert.equal((await cast(answers)).status,409);
  const edit=categories.map(c=>({pick:c.entries.at(-1).id,reason:''}));
  edit[0].reason='好看';
@@ -114,21 +119,27 @@ test('OAuth, round isolation, voting, tally and session invalidation',async(t)=>
  assert.deepEqual(await tally(),count([edit,answers]));
  assert.equal((await call('session','DELETE',undefined,sid)).status,200);
  assert.equal((await read(ballot)).status,401);
- assert.equal(env.DB.prepare('SELECT updated FROM ballots WHERE round=? AND voter=?').bind(priorRound,'42').first().updated,11);
+ for(const priorRound of priorRounds){
+   assert.equal(env.DB.prepare('SELECT updated FROM ballots WHERE round=? AND voter=?').bind(priorRound,'42').first().updated,11);
+ }
 });
 
 test('The 2026 shortlist groups variations and excludes pending and reserve projects',()=>{
  const entries=categories.flatMap(c=>c.entries);
- assert.equal(new Set(entries.map(e=>e.profile)).size,17);
+ assert.equal(entries.length,28);
+ assert.equal(new Set(entries.map(e=>e.profile)).size,18);
+ assert.equal(entries.filter(e=>e.image).length,27);
+ assert.equal(entries.filter(e=>!e.image&&e.readme).length,1);
  assert.ok(entries.every(e=>e.author && e.handle && e.profile && (e.image || e.readme)));
  const models=categories.map(c=>c.entries.map(e=>Number(e.url.match(/models\/(\d+)/)?.[1]) || e.handle));
  assert.deepEqual(models,[
-   [3456752,3452473,3464146,3456631,3512415,3466137,3776265],
+   [3456752,3452473,3464146,3456631,3512415,3466137,3776265,3636173,3613832],
    ['NJU-SOARLAB',3715214],
-   [3924883,3881744,3604479,3784408,3636173,3613832],
+   [3924883,3881744,3604479,3784408,3831076],
    [3413204,3776358,3561234,3414160,3396901,3490248,3829078,3479938],
    ['kaposon-netizen','Xuerui-Wang-oss','Undefinedefity','mmaudet']
  ]);
+ assert.equal(categories[2].entries.at(-1).id,'christmas');
  const series=entries.filter(e=>e.variants.length);
  assert.equal(series.length,1);
  assert.deepEqual(series[0].variants.map(v=>Number(v.url.match(/models\/(\d+)/)[1])),
