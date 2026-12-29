@@ -2,7 +2,13 @@
 
 [Open the 2026 ballot](https://mondo-robotics.github.io/awesome-beni/awards/2026/)
 
-This public trial uses fifteen example projects from Awesome Beni. Results are separate from official voting. Entries link to the original projects. Thumbnail images load from their original hosts. The Beni mascot comes from the repository. Font licenses are included in `public/fonts`.
+The second trial features 27 nominations from 17 creators and teams in the [Awesome Beni catalog](https://github.com/Mondo-Robotics/awesome-beni/blob/9dd53c6cb65f59c04be7604d144769487a10f4d8/readme.md). The five shortlists contain 7, 2, 6, 8 and 4 projects. Independent projects can share an author. The six Bad Beni Shades designs share one spot. Select a creator to browse their work.
+
+The provisional rule is one choice per category. No Award counts as a valid vote. Skips are excluded. A project needs more than half the valid votes to win. Results are separate from official voting.
+
+The frontend and Worker both use `abas-2026-trial-2`. Drafts, sign-in state and D1 ballots are scoped to the round. The server rejects out-of-round reads and writes and retains the previous trial unchanged. No schema change is required.
+
+Entries link to the original projects. Thumbnail images load from their original hosts. The Beni mascot comes from the repository. Font licenses are included in `public/fonts`.
 
 ## Development
 

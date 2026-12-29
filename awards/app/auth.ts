@@ -36,7 +36,12 @@ export async function connect(){
 export async function request(path:string,opts:RequestInit={}){
  const headers=new Headers(opts.headers);
  if(current)headers.set('Authorization','Bearer '+current.session);
- const r=await fetch(base+path,{...opts,headers,redirect:'error',cache:'no-store',credentials:'omit'});
+ const url=new URL(base+path);
+ const reading=url.pathname==='/ballot' && (!opts.method||opts.method==='GET');
+ if(reading)url.searchParams.set('round',round);
+ const r=await fetch(url,{...opts,headers,redirect:'error',cache:'no-store',credentials:'omit'});
+ // A cached pre-upgrade Worker could ignore the query and return the previous round.
+ if(reading&&r.ok&&r.headers.get('X-Ballot-Round')!==round)throw Error('round-mismatch');
  if(r.status===401 && opts.method!=='DELETE'){
    sessionStorage.removeItem(key);
    sessionStorage.setItem(round+':expired','1');
@@ -48,7 +53,7 @@ export async function logout(){
  try{await request('/session',{method:'DELETE',signal:AbortSignal.timeout(4000)})}
  finally {
    if(current)localStorage.removeItem(round+':'+current.user);
-   sessionStorage.removeItem(key);sessionStorage.removeItem('aba-continue');
+   sessionStorage.removeItem(key);sessionStorage.removeItem(round+':continue');
    location.replace(location.pathname);
  }
 }
