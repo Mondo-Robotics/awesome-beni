@@ -16,6 +16,15 @@
   <a href="readme.md">English</a> · <a href="readme.zh-CN.md">简体中文</a>
 </p>
 
+<p align="center">
+  <a href="https://mondo-robotics.github.io/awesome-beni/awards/2026/">
+    <picture>
+      <source media="(max-width: 640px)" srcset="assets/abas/abas-en-mobile.svg">
+      <img src="assets/abas/abas-en.svg" width="100%" alt="The Awesome Beni Awards 2026 · 5 awards, 28 entries · View nominees">
+    </picture>
+  </a>
+</p>
+
 ## Projects
 
 - [Beni SDK](https://github.com/Mondo-Robotics/Beni-SDK) - Local-network SDK with a user guide, the 78-protocol reference and HMS fault codes.
