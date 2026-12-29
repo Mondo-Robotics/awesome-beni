@@ -1,5 +1,5 @@
-import {categories, valid, isVote} from '../app/model.ts';
-import {clientId, site, round} from '../app/config.ts';
+import {categories, valid, isVote, rankVotes} from '../app/model.ts';
+import {clientId, site, round, closesAt, isClosed} from '../app/config.ts';
 const origin = new URL(site).origin;
 const reply = (body,status=200) => Response.json(body, {status,headers:{
   'Content-Security-Policy':"default-src 'none'; frame-ancestors 'none'",
@@ -51,8 +51,7 @@ async function aggregate(db) {
     FROM ballots AS b, json_each(b.answers) AS j WHERE b.round=? GROUP BY j.key,pick`).bind(round).all();
   return categories.map(({entries},i)=>{
     const votes=[...entries.map(x=>x.id),'none'].map(key=>results.find(r=>r.category===i&&r.pick===key)?.n??0);
-    const total=votes.reduce((a,b)=>a+b,0);
-    return {votes,total,winner:votes.findIndex(n=>n*2>total)};
+    return rankVotes(votes);
   });
 }
 
@@ -61,17 +60,20 @@ async function handle(req,env) {
   if(pathname==='/health'&&req.method==='GET'){
     const ready=!!env.GITHUB_CLIENT_SECRET &&
       (await env.DB.prepare("SELECT count(*) AS n FROM sqlite_master WHERE type='table' AND name IN ('sessions','ballots')").first()).n===2;
-    return reply({ready,round},ready?200:503);
+    const serverNow=Date.now();
+    return reply({ready,round,closesAt,serverNow,closed:isClosed(serverNow)},ready?200:503);
   }
   if(req.headers.get('origin')!==origin) return error(403,'origin');
   if(req.method==='OPTIONS')return reply({});
   if(!['/session','/ballot'].includes(pathname))return error(404,'not-found');
-  let data;
+  let data,receivedAt;
   if(req.method==='POST') {
     if(req.headers.get('content-type')?.split(';')[0]!=='application/json')return error(415,'json-only');
     const length=Number(req.headers.get('content-length'));
     if(!length||length>8192)return error(413,'bad-size');
     try {data=await req.json()} catch {return error(400,'invalid-json')}
+    // Accept only a complete request received before the cutoff. Never trust a client timestamp.
+    receivedAt=Date.now();
     if(!data||typeof data!=='object')return error(400,'invalid-body');
     if(pathname==='/session')return signIn(data,env);
   }
@@ -91,17 +93,18 @@ async function handle(req,env) {
     if(rounds.length!==1 || rounds[0]!==round)return error(403,'round-closed');
     const current=await db.prepare('SELECT answers,updated FROM ballots WHERE round=? AND voter=?').bind(round,voter).first();
     if(searchParams.get('view')==='tally'){
-      if(!current||!round.includes('-trial-'))return error(403,'tally-hidden');
-      return reply({tally:await aggregate(db)});
+      if(!current)return error(403,'tally-hidden');
+      return reply({tally:await aggregate(db),closed:isClosed(Date.now())});
     }
     return reply({saved:current?{answers:JSON.parse(current.answers),updated:current.updated}:null});
   }
   if(req.method!=='POST')return error(405,'method');
   const {previous,answers}=data;
-  if(data.round!==round||!round.includes('-trial-'))return error(403,'round-closed');
+  if(data.round!==round)return error(403,'round-closed');
+  if(isClosed(receivedAt))return error(410,'voting-closed');
   if(!valid(answers)||!answers.some(isVote)||!Number.isSafeInteger(previous)||previous<0)return error(400,'invalid-ballot');
   const clean=answers.map(({pick,reason})=>({pick,reason:reason.trim()}));
-  const updated=Math.max(Date.now(),previous+1);
+  const updated=Math.max(receivedAt,previous+1);
   const saved=previous===0?
     await db.prepare('INSERT INTO ballots VALUES(?,?,?,?) ON CONFLICT DO NOTHING RETURNING updated')
       .bind(round,voter,JSON.stringify(clean),updated).first():

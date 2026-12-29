@@ -1,4 +1,4 @@
-import { round } from "./config";
+import { round, closesAt, isClosed, deadline } from "./config";
 import { request, startLogin, logout } from "./auth";
 import { useEffect, useState, useRef, type ReactNode } from "react";
 import {
@@ -227,6 +227,7 @@ function EntryView({
   choose,
   ready,
   selected,
+  closed,
 }: {
   p: Entry;
   t: Locale;
@@ -234,6 +235,7 @@ function EntryView({
   choose: () => void;
   ready: boolean;
   selected: boolean;
+  closed: boolean;
 }) {
   const [index, switchTo] = useState(0);
   const variant = p.variants[index];
@@ -306,28 +308,121 @@ function EntryView({
           {t("查看原项目", "Open project")} <Pixel name="link" />
         </Out>
         {image && <Out href={image}>{t("查看原图", "Source image")}</Out>}
-        <button className="primary" disabled={!ready} onClick={choose}>
-          {selected ? t("已选择", "Selected") : t("投给它", "Choose")}
+        <button
+          className="primary"
+          disabled={!ready || closed}
+          onClick={choose}
+        >
+          {closed
+            ? t("已截止", "Closed")
+            : selected
+              ? t("已选择", "Selected")
+              : t("投给它", "Choose")}
         </button>
       </div>
     </>
   );
 }
 
-function TrialResults({
+// Schedule the UI using the Worker's clock. The write endpoint still decides
+// whether the ballot was received before the exclusive cutoff.
+function useCutoff() {
+  const [closed, setClosed] = useState(() => isClosed(Date.now()));
+  useEffect(() => {
+    let timer = 0;
+    let active = true;
+    function schedule(now: number) {
+      clearTimeout(timer);
+      setClosed(isClosed(now));
+      if (!isClosed(now)) {
+        const remaining = deadline - now;
+        timer = window.setTimeout(
+          remaining > 2_000_000_000 ? refresh : () => setClosed(true),
+          Math.min(remaining, 2_000_000_000),
+        );
+      }
+    }
+    async function refresh() {
+      if (document.hidden) return;
+      try {
+        const r = await request("/health");
+        if (!r.ok) return;
+        const status = await r.json();
+        if (
+          active &&
+          status.round === round &&
+          Number.isFinite(status.serverNow)
+        ) {
+          schedule(status.serverNow);
+        }
+      } catch {
+        // The local estimate remains in effect if the time check is unavailable.
+      }
+    }
+    schedule(Date.now());
+    refresh();
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      active = false;
+      clearTimeout(timer);
+      document.removeEventListener("visibilitychange", refresh);
+    };
+  }, []);
+  return [closed, setClosed] as const;
+}
+
+function Deadline({ t, closed }: { t: Locale; closed: boolean }) {
+  return (
+    <div className="deadline">
+      <span>
+        {closed
+          ? t("投票已截止", "Voting closed")
+          : t("投票截止", "Voting closes")}
+      </span>
+      <time dateTime={closesAt}>
+        {t("2027 年 1 月 1 日 20:00 北京时间", "Jan 1, 2027 at 12:00 UTC")}
+      </time>
+    </div>
+  );
+}
+
+function Results({
+  final,
   t,
   tally,
   ballot,
   start,
 }: {
   t: Locale;
+  final: boolean;
   tally: Tally;
   ballot: Choice[];
   start: number;
 }) {
   const [index, select] = useState(start);
   const award = cats[index];
-  const { votes, total, winner } = tally[index];
+  const { votes, total, winners, leaders } = tally[index];
+  const names = winners
+    .map((i) => t(award.entries[i].zh, award.entries[i].en))
+    .join(t("、", ", "));
+  const noAward = leaders.includes(award.entries.length);
+  const summary = !total
+    ? final
+      ? t("无有效票，本届空缺", "No valid votes. No award.")
+      : t("暂无有效票", "No valid votes yet")
+    : noAward
+      ? final
+        ? t("本届空缺", "No Award")
+        : leaders.length > 1
+          ? t("「本届空缺」并列第一", "No Award is tied for first")
+          : t("「本届空缺」暂时领先", "No Award is in the lead")
+      : (final
+          ? winners.length > 1
+            ? t("共同获奖 · ", "Joint winners · ")
+            : t("获奖作品 · ", "Winner · ")
+          : winners.length > 1
+            ? t("并列领先 · ", "Tied for first · ")
+            : t("暂时领先 · ", "Leading · ")) + names;
   const ranking = votes
     .map((n, j) => ({
       n,
@@ -365,7 +460,12 @@ function TrialResults({
         {ranking.map(({ id, n, label }) => {
           const share = total ? (n * 100) / total : 0;
           return (
-            <section key={id} className="resultRow">
+            <section
+              key={id}
+              className={
+                total && n === ranking[0].n ? "resultRow leading" : "resultRow"
+              }
+            >
               <div>
                 <span>
                   {label}{" "}
@@ -383,20 +483,14 @@ function TrialResults({
             </section>
           );
         })}
-        <p>
-          {!total
-            ? t("暂无有效票", "No valid votes yet")
-            : winner < 0
-              ? t("暂未过半", "No majority yet")
-              : winner === award.entries.length
-                ? t("目前「本届空缺」过半", "No Award currently has a majority")
-                : t("目前过半 · ", "Currently over half · ") + ranking[0].label}
-        </p>
+        <p>{summary}</p>
         <small>
-          {t(
-            "金线标出 50%。这里只展示本轮试投进度。",
-            "The gold line marks 50%. These are interim trial results.",
-          )}
+          {final
+            ? t("投票已截止。", "Voting is closed.")
+            : t(
+                "以上是当前票数，截止后确定结果。",
+                "These totals may change until voting closes.",
+              )}
         </small>
       </div>
     </>
@@ -409,11 +503,24 @@ function Rules({ t }: { t: Locale }) {
       <h2>{t("评选规则", "Voting rules")}</h2>
       <p className="callout">
         {t(
-          "2026 试投 · 5 个奖项，28 件入围作品。正式投票尚未开启，试投结果不计入正式评选。",
-          "2026 trial · 5 awards, 28 nominees. Official voting has not opened. Trial ballots do not count toward the awards.",
+          "5 个奖项，28 件入围作品。每奖一轮单选，得票最高者获奖，无需过半。",
+          "5 awards, 28 nominees. One round, one choice per award. The highest vote count wins. No majority is required.",
         )}
       </p>
       <div className="rules">
+        <h3>{t("什么时候截止？", "When does voting close?")}</h3>
+        <p>
+          {t(
+            "全球最后一个时区（UTC−12）进入 2027 年时截止，即北京时间 2027 年 1 月 1 日 20:00 整（UTC 12:00）。",
+            "Voting closes on January 1, 2027 at 12:00 UTC (20:00 Beijing time), when the last time zone, UTC−12, enters 2027.",
+          )}
+        </p>
+        <p>
+          {t(
+            "使用 GitHub 登录后提交，至少投出一张有效票。截止前可改票，每个账号只计服务器在截止前收到的最后一张有效选票。整点起不再接受提交或修改。",
+            "Sign in with GitHub and cast at least one valid vote. You may edit before the cutoff. Only the last valid ballot the server receives per account before that instant counts. Submissions and edits close at the cutoff.",
+          )}
+        </p>
         <h3>{t("谁能入围？", "Who qualifies?")}</h3>
         <p>
           {t("候选作品来自 ", "Entries come from ")}
@@ -421,8 +528,8 @@ function Rules({ t }: { t: Locale }) {
             Awesome Beni
           </Out>
           {t(
-            " 收录的项目。本轮有 27 件社区作品和 1 件官方作品，前两轮的草稿和选票均不带入。每奖入围数不限，同一作品只参加一项。同一作者的独立作品可以分别入围，系列换款合为一票。点封面看原作，点作者看更多作品。",
-            " projects. This round includes 27 community projects and one official entry. Earlier drafts and ballots stay separate. There is no fixed shortlist size. Each project enters one category. A creator may enter distinct projects. Variants share one spot. Open a cover for source material or a creator for more work.",
+            " 收录的项目。本轮有 27 件社区作品和 1 件官方作品，所有试投票和草稿都与正式投票分开。每奖入围数不限，同一作品只参加一项。同一作者的独立作品可以分别入围，系列换款合为一票。点封面看原作，点作者看更多作品。",
+            " projects. This round includes 27 community projects and one official entry. All trial drafts and ballots stay separate. There is no fixed shortlist size. Each project enters one category. A creator may enter distinct projects. Variants share one spot. Open a cover for source material or a creator for more work.",
           )}
         </p>
         <h3>{t("怎么投票？", "How do I vote?")}</h3>
@@ -432,17 +539,17 @@ function Rules({ t }: { t: Locale }) {
             "Choose one entry or vote No Award if none deserve it. Skip a category if you are unsure or involved in the work. Skips do not count.",
           )}
         </p>
-        <h3>{t("试投怎么计票？", "How are trial votes counted?")}</h3>
+        <h3>{t("如何确定获奖作品？", "How are winners chosen?")}</h3>
         <p>
           {t(
-            "每个账号保留最后一次提交。试投时，作品获得该项超过一半的有效票才胜出。平票、无人过半或全员跳过，该项空缺。举例来说，三件作品各得 4、3、1 票，另有 2 票选空缺，则没有作品过半。",
-            "Only your latest submission counts. This trial requires more than half the valid votes to win. A tie, no majority or no votes leaves the award vacant. With 4, 3 and 1 votes plus 2 for No Award, nobody wins.",
+            "每奖分别计票。作品并列第一时共同获奖。「本届空缺」独占或并列第一，或该奖没有有效票时，该奖空缺。比如，三件作品分别得 4、3、2 票，另有 1 张空缺票，得 4 票的作品获奖。",
+            "Projects tied for first share the award. If No Award wins or ties for first, or nobody casts a valid vote, the award stays vacant. With 4, 3 and 2 votes for projects and 1 for No Award, the project with 4 votes wins.",
           )}
         </p>
         <p>
           {t(
-            "草稿保存在当前浏览器。登录后提交会将 GitHub 数字 ID、选票、可选理由和提交时间保存在主办者个人 Cloudflare 账户的 D1 数据库。请勿填写个人信息。提交后只能查看汇总票数。",
-            "Drafts stay in this browser. The organizer stores your GitHub numeric ID, ballot, optional notes and timestamp in their personal Cloudflare D1 account. Avoid personal details. Only totals appear in results.",
+            "草稿保存在当前浏览器。登录后提交会将 GitHub 数字 ID、选票、可选理由和提交时间保存在主办者个人 Cloudflare 账户的 D1 数据库。请勿填写个人信息。只有已登录且提交了正式选票的用户能查看汇总票数。",
+            "Drafts stay in this browser. The organizer stores your GitHub numeric ID, ballot, optional notes and timestamp in their personal Cloudflare D1 account. Avoid personal details. Only signed-in voters who submitted an official ballot can see aggregate totals.",
           )}
         </p>
         <h3>{t("借鉴了哪些奖项？", "Inspiration")}</h3>
@@ -457,8 +564,8 @@ function Rules({ t }: { t: Locale }) {
           {t(" 的评委回避，以及", " · conflicts of interest, ")}
           <Out href="https://thegameawards.com/nominees">The Game Awards</Out>
           {t(
-            " 的分项选票与最终确认。上面的单选过半规则是 ABAs 的试行方案。",
-            " · category ballots and confirmation. The single-choice majority rule is an ABAs proposal.",
+            " 的分项选票与最终确认。",
+            " · category ballots and confirmation.",
           )}
         </p>
       </div>
@@ -487,12 +594,15 @@ export default function Awards({
     [problem, fail] = useState(""),
     [busy, spin] = useState(false),
     [tally, results] = useState<Tally>([]);
+  const [closed, setClosed] = useCutoff();
+  const [finalTotals, markFinal] = useState(false);
   const [offline, localFail] = useState(false);
   const menu = useRef<HTMLElement>(null);
   const voting = useRef<HTMLElement>(null);
+  const ballot = closed ? saved?.answers || blank() : arr;
   const active = cats[idx],
-    pick = arr[idx].pick,
-    done = arr.filter((x) => x.pick).length,
+    pick = ballot[idx].pick,
+    done = ballot.filter((x) => x.pick).length,
     votes = arr.filter(isVote).length;
   const changed =
     !saved || JSON.stringify(saved.answers) !== JSON.stringify(arr);
@@ -533,7 +643,11 @@ export default function Awards({
           resume?.time > Date.now() - 900000 &&
           valid(resume?.answers, true)
         ) {
-          set(resume.answers);
+          set(
+            original && !resume.answers.some((v: Choice) => v.pick)
+              ? original.answers
+              : resume.answers,
+          );
           if (cats[resume.idx]) select(resume.idx);
           show("review");
         } else if (
@@ -557,7 +671,7 @@ export default function Awards({
     document.documentElement.lang = en ? "en" : "zh-CN";
   }, [en]);
   useEffect(() => {
-    if (!ready) return;
+    if (!ready || closed) return;
     try {
       localStorage.setItem(
         cacheKey,
@@ -566,9 +680,9 @@ export default function Awards({
     } catch {
       localFail(true);
     }
-  }, [arr, idx, saved, ready, cacheKey]);
+  }, [arr, idx, saved, ready, cacheKey, closed]);
   const change = (id: string, reason = "") => {
-    if (!ready || busy) return;
+    if (closed || !ready || busy) return;
     set(arr.map((choice, i) => (i !== idx ? choice : { pick: id, reason })));
     if (problem !== "load") fail("");
   };
@@ -598,7 +712,7 @@ export default function Awards({
           : t("尚未选择", "Undecided");
   };
   async function submit() {
-    if (!ready || busy || !votes || done < 5 || login) return;
+    if (closed || !ready || busy || !votes || done < 5 || login) return;
     spin(true);
     fail("");
     try {
@@ -611,6 +725,11 @@ export default function Awards({
           previous: saved?.updated || 0,
         }),
       });
+      if (res.status === 410) {
+        setClosed(true);
+        fail("closed");
+        return;
+      }
       if (res.status === 409) {
         show("conflict");
         return;
@@ -632,7 +751,10 @@ export default function Awards({
     try {
       const res = await request("/ballot?view=tally", { cache: "no-store" });
       if (!res.ok) throw Error();
-      results(((await res.json()) as { tally: Tally }).tally);
+      const current = (await res.json()) as { tally: Tally; closed: boolean };
+      results(current.tally);
+      markFinal(current.closed);
+      if (current.closed) setClosed(true);
       show("tally");
     } catch {
       fail("tally");
@@ -659,22 +781,27 @@ export default function Awards({
     show("review");
   };
   const errorText =
-    problem === "auth"
+    problem === "closed"
       ? t(
-          "无法发起登录，请允许此页面使用浏览器存储。",
-          "Allow browser storage before signing in.",
+          "投票已截止，本次更改未计入。",
+          "Voting closed before these changes were received.",
         )
-      : problem === "load"
+      : problem === "auth"
         ? t(
-            "选票读取失败，请刷新重试。",
-            "Could not load your ballot. Please reload.",
+            "无法发起登录，请允许此页面使用浏览器存储。",
+            "Allow browser storage before signing in.",
           )
-        : problem === "save"
+        : problem === "load"
           ? t(
-              "未能提交。已保留当前选择，请重试。",
-              "Could not submit. Your choices are intact. Try again.",
+              "选票读取失败，请刷新重试。",
+              "Could not load your ballot. Please reload.",
             )
-          : t("无法读取统计，请重试。", "Could not load results. Try again.");
+          : problem === "save"
+            ? t(
+                "未能提交。已保留当前选择，请重试。",
+                "Could not submit. Your choices are intact. Try again.",
+              )
+            : t("无法读取统计，请重试。", "Could not load results. Try again.");
   return (
     <>
       <header id="top">
@@ -728,9 +855,12 @@ export default function Awards({
               <sup>2026</sup>
             </h1>
             <div className="intro">
-              <span>{t("试投版", "TRIAL")}</span>
+              <span>
+                {closed ? t("已截止", "CLOSED") : t("正式投票", "VOTE")}
+              </span>
               {t("5 个奖项 · 28 件入围", "5 awards · 28 nominees")}
             </div>
+            <Deadline t={t} closed={closed} />
           </div>
         </section>
         <nav ref={menu} className="categories" aria-label={t("奖项", "Awards")}>
@@ -744,7 +874,7 @@ export default function Awards({
                 onClick={() => go(i)}
               >
                 <span className="ordinal" aria-hidden="true">
-                  {arr[i].pick && arr[i].pick !== "skip" ? (
+                  {ballot[i].pick && ballot[i].pick !== "skip" ? (
                     <Pixel name="ok" />
                   ) : (
                     "0" + (i + 1)
@@ -800,7 +930,7 @@ export default function Awards({
                 </b>
               </div>
               <div className="segments">
-                {arr.map((v, k) => (
+                {ballot.map((v, k) => (
                   <i
                     className={
                       v.pick ? (v.pick === "skip" ? "skip" : "filled") : ""
@@ -896,7 +1026,7 @@ export default function Awards({
                     </div>
                   )}
                   <button
-                    disabled={!ready}
+                    disabled={!ready || closed}
                     className="voteBtn"
                     aria-label={t("投给 · ", "Choose · ") + t(p.zh, p.en)}
                     aria-pressed={pick === p.id}
@@ -908,49 +1038,60 @@ export default function Awards({
                         {t("已选择", "Selected")}
                       </>
                     ) : (
-                      <>{t("投给它", "Choose")}</>
+                      <>
+                        {closed ? t("已截止", "Closed") : t("投给它", "Choose")}
+                      </>
                     )}
                   </button>
                 </div>
               </article>
             ))}
           </div>
-          <div className={"controls" + (pick ? " hasPick" : "")}>
-            <button
-              disabled={!ready}
-              aria-pressed={pick === "none"}
-              className="none"
-              onClick={() => change(pick === "none" ? "" : "none")}
-            >
-              <Pixel name="none" />
-              {t("本届空缺", "No Award")}
-              <small>{t(" · 计票", " · counts")}</small>
-            </button>
-            <button
-              disabled={!ready}
-              className="skipBtn"
-              aria-pressed={pick === "skip"}
-              onClick={() => change(pick === "skip" ? "" : "skip")}
-            >
-              {pick === "skip"
-                ? t("已跳过", "Skipped")
-                : t("跳过此项", "Skip this award")}
-              <small>{t(" · 不计票", " · excluded")}</small>
-            </button>
-            <p className="info" aria-live="polite">
-              {pick
-                ? t("已选 · ", "Choice · ") + choiceName(pick, idx)
-                : t("空缺计票，跳过不计票", "No Award counts. Skips don’t.")}
-            </p>
-            <button
-              className="primary forward"
-              onClick={() => (done === 5 || !pick ? review() : next())}
-            >
-              {done === 5 || !pick
-                ? t("核对选票", "Review ballot")
-                : t("下一奖项", "Next award")}
-            </button>
-          </div>
+          {closed ? (
+            <div className="controls hasPick">
+              <p className="info">{t("投票已截止", "Voting closed")}</p>
+              <button className="primary forward" onClick={review}>
+                {t("我的选票", "My ballot")}
+              </button>
+            </div>
+          ) : (
+            <div className={"controls" + (pick ? " hasPick" : "")}>
+              <button
+                disabled={!ready || closed}
+                aria-pressed={pick === "none"}
+                className="none"
+                onClick={() => change(pick === "none" ? "" : "none")}
+              >
+                <Pixel name="none" />
+                {t("本届空缺", "No Award")}
+                <small>{t(" · 计票", " · counts")}</small>
+              </button>
+              <button
+                disabled={!ready || closed}
+                className="skipBtn"
+                aria-pressed={pick === "skip"}
+                onClick={() => change(pick === "skip" ? "" : "skip")}
+              >
+                {pick === "skip"
+                  ? t("已跳过", "Skipped")
+                  : t("跳过此项", "Skip this award")}
+                <small>{t(" · 不计票", " · excluded")}</small>
+              </button>
+              <p className="info" aria-live="polite">
+                {pick
+                  ? t("已选 · ", "Choice · ") + choiceName(pick, idx)
+                  : t("空缺计票，跳过不计票", "No Award counts. Skips don’t.")}
+              </p>
+              <button
+                className="primary forward"
+                onClick={() => (done === 5 || !pick ? review() : next())}
+              >
+                {done === 5 || !pick
+                  ? t("核对选票", "Review ballot")
+                  : t("下一奖项", "Next award")}
+              </button>
+            </div>
+          )}
         </section>
       </main>
       <footer>
@@ -993,6 +1134,7 @@ export default function Awards({
               t={t}
               by={() => show("author")}
               ready={ready}
+              closed={closed}
               selected={pick === entry.id}
               choose={() => {
                 if (pick !== entry.id) change(entry.id);
@@ -1025,138 +1167,180 @@ export default function Awards({
                   </>
                 )}
               </div>
-              <p className="caption">
-                {t(
-                  "试投版 · 点击任一奖项可修改。",
-                  "Trial · Select a category to edit.",
-                )}
-              </p>
-              <div className="summary">
-                {cats.map((c, k) => (
-                  <button key={k} onClick={() => go(k)}>
-                    {icon(k)}
-                    <span>
-                      <b>{t(c.zh, c.en)}</b>
-                      <small>{choiceName(arr[k].pick, k)}</small>
-                    </span>
-                    <em>
-                      {arr[k].pick ? t("修改", "Edit") : t("去选择", "Choose")}
-                    </em>
-                  </button>
-                ))}
-              </div>
-              <p>
-                {done < 5
-                  ? t(
-                      "还有 " + (5 - done) + " 项未选择。可以逐项跳过。",
-                      5 - done + " left. You can skip any category.",
-                    )
-                  : !votes
-                    ? t(
-                        "请至少投出一票，空缺也算。",
-                        "At least one vote is needed. No Award counts.",
-                      )
-                    : t(
-                        "有效票 " +
-                          votes +
-                          " 张，跳过 " +
-                          (5 - votes) +
-                          " 项。试投不计入正式评选。",
-                        votes +
-                          " valid, " +
-                          (5 - votes) +
-                          " skipped. Trial votes only.",
+              <Deadline t={t} closed={closed} />
+              {closed ? (
+                <>
+                  <p className="caption">
+                    {saved
+                      ? t(
+                          "已截止，以下是截止前最后一次提交的选票。",
+                          "Voting closed. This is your last accepted ballot.",
+                        )
+                      : login
+                        ? t(
+                            "已截止。登录后可查看你提交的选票。",
+                            "Voting closed. Sign in to view your submitted ballot.",
+                          )
+                        : t(
+                            "已截止，本账号没有提交正式选票。",
+                            "Voting closed. No official ballot was submitted by this account.",
+                          )}
+                  </p>
+                  {saved && (
+                    <>
+                      <div className="receiptList">
+                        {saved.answers.map((v, i) => (
+                          <div key={i}>
+                            <small>{t(cats[i].zh, cats[i].en)}</small>
+                            <b>{choiceName(v.pick, i)}</b>
+                          </div>
+                        ))}
+                      </div>
+                      <button
+                        className="primary full"
+                        disabled={busy}
+                        onClick={tallyVotes}
+                      >
+                        {t("查看最终票数", "View final tally")}
+                      </button>
+                    </>
+                  )}
+                </>
+              ) : (
+                <>
+                  <p className="caption">
+                    {t(
+                      "正式选票 · 截止前可修改并重新提交。",
+                      "Official ballot · You can edit and resubmit before the deadline.",
+                    )}
+                  </p>
+                  <div className="summary">
+                    {cats.map((c, k) => (
+                      <button key={k} onClick={() => go(k)}>
+                        {icon(k)}
+                        <span>
+                          <b>{t(c.zh, c.en)}</b>
+                          <small>{choiceName(arr[k].pick, k)}</small>
+                        </span>
+                        <em>
+                          {arr[k].pick
+                            ? t("修改", "Edit")
+                            : t("去选择", "Choose")}
+                        </em>
+                      </button>
+                    ))}
+                  </div>
+                  <p>
+                    {done < 5
+                      ? t(
+                          "还有 " + (5 - done) + " 项未选择。可以逐项跳过。",
+                          5 - done + " left. You can skip any category.",
+                        )
+                      : !votes
+                        ? t(
+                            "请至少投出一票，空缺也算。",
+                            "At least one vote is needed. No Award counts.",
+                          )
+                        : t(
+                            "有效票 " +
+                              votes +
+                              " 张，跳过 " +
+                              (5 - votes) +
+                              " 项。",
+                            votes + " valid, " + (5 - votes) + " skipped.",
+                          )}
+                  </p>
+                  {!login && changed && done === 5 && (
+                    <p className="caption">
+                      {t(
+                        "提交后，主办者将保存你的 GitHub 数字 ID、选票、理由和时间。",
+                        "The organizer will store your GitHub ID, votes, notes and timestamp after submission.",
                       )}
-              </p>
-              {!login && changed && done === 5 && (
-                <p className="caption">
-                  {t(
-                    "提交后，主办者将保存你的 GitHub 数字 ID、选票、理由和时间。",
-                    "The organizer will store your GitHub ID, votes, notes and timestamp after submission.",
+                    </p>
                   )}
-                </p>
-              )}
-              {arr.some(isVote) && (
-                <details className="reasons">
-                  <summary>
-                    {t("补充投票理由（选填）", "Add a note (optional)")}
-                  </summary>
-                  {arr.map(
-                    (choice, i) =>
-                      isVote(choice) && (
-                        <label key={i} className="reason">
-                          <span>
-                            {t(cats[i].zh, cats[i].en)} ·{" "}
-                            {choiceName(choice.pick, i)}
-                          </span>
-                          <input
-                            maxLength={160}
-                            disabled={busy || !ready}
-                            value={choice.reason}
-                            placeholder={t(
-                              "写下这一票的理由",
-                              "Why this choice?",
-                            )}
-                            onChange={(e) =>
-                              set(
-                                arr.map((v, k) =>
-                                  k !== i
-                                    ? v
-                                    : { ...v, reason: e.target.value },
-                                ),
-                              )
-                            }
-                          />
-                        </label>
-                      ),
+                  {arr.some(isVote) && (
+                    <details className="reasons">
+                      <summary>
+                        {t("补充投票理由（选填）", "Add a note (optional)")}
+                      </summary>
+                      {arr.map(
+                        (choice, i) =>
+                          isVote(choice) && (
+                            <label key={i} className="reason">
+                              <span>
+                                {t(cats[i].zh, cats[i].en)} ·{" "}
+                                {choiceName(choice.pick, i)}
+                              </span>
+                              <input
+                                maxLength={160}
+                                disabled={busy || !ready}
+                                value={choice.reason}
+                                placeholder={t(
+                                  "写下这一票的理由",
+                                  "Why this choice?",
+                                )}
+                                onChange={(e) =>
+                                  set(
+                                    arr.map((v, k) =>
+                                      k !== i
+                                        ? v
+                                        : { ...v, reason: e.target.value },
+                                    ),
+                                  )
+                                }
+                              />
+                            </label>
+                          ),
+                      )}
+                    </details>
                   )}
-                </details>
-              )}
-              {saved && changed && (
-                <p className="caption">
-                  {t(
-                    "重新提交会替换之前的试投票。",
-                    "Submitting again replaces the last trial ballot.",
+                  {saved && changed && (
+                    <p className="caption">
+                      {t(
+                        "重新提交会替换之前的选票。",
+                        "Submitting again replaces your previous ballot.",
+                      )}
+                    </p>
                   )}
-                </p>
+                  <div className="actions">
+                    {done < 5 ? (
+                      <button
+                        className="primary full"
+                        onClick={() => go(arr.findIndex((x) => !x.pick))}
+                      >
+                        {t("继续评选", "Continue voting")}
+                      </button>
+                    ) : login ? (
+                      <button
+                        className="primary full"
+                        disabled={busy || !votes}
+                        onClick={signIn}
+                      >
+                        {t("用 GitHub 登录并核对", "Review with GitHub")}
+                      </button>
+                    ) : !changed ? (
+                      <button
+                        className="primary full"
+                        onClick={() => show("receipt")}
+                      >
+                        {t("查看投票回执", "View receipt")}
+                      </button>
+                    ) : (
+                      <button
+                        className="primary full"
+                        disabled={!votes || busy || !ready}
+                        onClick={submit}
+                      >
+                        {busy
+                          ? t("提交中…", "Submitting…")
+                          : saved
+                            ? t("更新选票", "Update ballot")
+                            : t("确认提交选票", "Submit ballot")}
+                      </button>
+                    )}
+                  </div>
+                </>
               )}
-              <div className="actions">
-                {done < 5 ? (
-                  <button
-                    className="primary full"
-                    onClick={() => go(arr.findIndex((x) => !x.pick))}
-                  >
-                    {t("继续评选", "Continue voting")}
-                  </button>
-                ) : login ? (
-                  <button
-                    className="primary full"
-                    disabled={busy || !votes}
-                    onClick={signIn}
-                  >
-                    {t("用 GitHub 登录并核对", "Review with GitHub")}
-                  </button>
-                ) : !changed ? (
-                  <button
-                    className="primary full"
-                    onClick={() => show("receipt")}
-                  >
-                    {t("查看试投回执", "View receipt")}
-                  </button>
-                ) : (
-                  <button
-                    className="primary full"
-                    disabled={!votes || busy || !ready}
-                    onClick={submit}
-                  >
-                    {busy
-                      ? t("提交中…", "Submitting…")
-                      : saved
-                        ? t("更新试投选票", "Update trial ballot")
-                        : t("确认提交试投", "Submit trial ballot")}
-                  </button>
-                )}
-              </div>
             </>
           )}
           {panel === "receipt" && saved && (
@@ -1166,7 +1350,7 @@ export default function Awards({
                 <span className="medal">
                   <Pixel name="star" />
                 </span>
-                {t("试投已记录", "Ballot saved")}
+                {t("投票已记录", "Ballot saved")}
               </h2>
               <div className="receiptList">
                 {saved.answers.map((a, i) => (
@@ -1177,39 +1361,51 @@ export default function Awards({
                 ))}
               </div>
               <p>
-                {t(
-                  "这张试投票不会计入正式评选。",
-                  "This ballot is separate from official voting.",
-                )}
+                {t("这张选票已计入正式评选。", "Your vote has been counted.")}
               </p>
               <small>
                 {new Date(saved.updated).toLocaleString(en ? "en-US" : "zh-CN")}
               </small>
               <div className="actions">
                 <button className="none" onClick={review}>
-                  {t("修改选票", "Edit ballot")}
+                  {closed
+                    ? t("查看选票", "View ballot")
+                    : t("修改选票", "Edit ballot")}
                 </button>
                 <button
                   className="primary"
                   disabled={busy}
                   onClick={tallyVotes}
                 >
-                  {t("查看试投统计", "View trial tally")}
+                  {t("查看票数", "View tally")}
                 </button>
               </div>
             </div>
           )}
           {panel === "tally" && (
             <>
-              <h2>{t("试投统计", "Trial tally")}</h2>
+              <h2>{t("投票统计", "Vote totals")}</h2>
               <p className="caption">
                 {t(
-                  "仅含试投数据。空缺计入总票数，跳过不计。",
-                  "Trial votes only. Skips excluded.",
+                  "空缺计入有效票，跳过不计。",
+                  "No Award counts. Skips are excluded.",
                 )}
               </p>
+              {closed && !finalTotals && (
+                <button
+                  className="primary full"
+                  disabled={busy}
+                  onClick={tallyVotes}
+                >
+                  {t(
+                    "投票已截止，刷新最终票数",
+                    "Voting closed. Load final totals",
+                  )}
+                </button>
+              )}
               {saved && tally.length === cats.length && (
-                <TrialResults
+                <Results
+                  final={finalTotals}
                   t={t}
                   ballot={saved.answers}
                   tally={tally}
