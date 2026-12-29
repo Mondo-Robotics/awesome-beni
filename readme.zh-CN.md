@@ -16,6 +16,15 @@
   <a href="readme.md">English</a> · <a href="readme.zh-CN.md">简体中文</a>
 </p>
 
+<p align="center">
+  <a href="https://mondo-robotics.github.io/awesome-beni/awards/2026/">
+    <picture>
+      <source media="(max-width: 640px)" srcset="assets/abas/abas-zh-mobile.svg">
+      <img src="assets/abas/abas-zh.svg" width="100%" alt="The Awesome Beni Awards 2026 · 5 个奖项，28 件作品 · 查看入围名单">
+    </picture>
+  </a>
+</p>
+
 ## 项目
 
 - [Beni SDK](https://github.com/Mondo-Robotics/Beni-SDK) - 局域网 SDK，含使用指南、78 个协议参考与 HMS 故障码。
