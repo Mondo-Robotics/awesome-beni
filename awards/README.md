@@ -10,7 +10,13 @@ Voting closes at **2027-01-01 12:00:00 UTC**, the end of December 31 [Anywhere o
 
 The frontend and Worker both use `abas-2026-official`. Drafts, sign-in state and D1 ballots are scoped to the round. The server rejects out-of-round reads and writes and retains all three previous trials unchanged. No schema change is required.
 
-Entries link to the original projects. Thumbnail images load from their original hosts. The Beni mascot comes from the repository. Font licenses are included in `public/fonts`.
+Entries retain author credits and links to their original projects and images. The ballot serves WebP copies from `public/images`. The Beni mascot comes from the repository. Font licenses are included in `public/fonts`.
+
+## Ballot images
+
+The gallery uses thumbnails up to 480 px wide, animated covers up to 300 px and avatars up to 96 px. The detail dialog loads a preview up to 1200 px wide. Original videos stay on the author's host. When the page is idle, it warms only the next eligible award’s thumbnails and avatars. Browsers reporting data saver or a slow connection skip this step.
+
+The build needs no image service or network access to the source media. To refresh the local copies after a catalog change, install the optional encoder with `npm install --no-save --package-lock=false sharp@0.35.4` and run `node scripts/prepare-images.mjs`. For offline regeneration, set `ABAS_SOURCE_CACHE` to a directory containing original files named by the SHA-256 hex digest of their source URL. Keep `app/images.json` and its referenced WebPs together, remove unreferenced files from `public/images`, then run `npm test`.
 
 ## Development
 

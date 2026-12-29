@@ -1,5 +1,6 @@
 import { round, closesAt, isClosed, deadline } from "./config";
 import { request, startLogin, logout } from "./auth";
+import { cover, localImage, warmThumbnails } from "./images";
 import { useEffect, useState, useRef, type ReactNode } from "react";
 import {
   categories as cats,
@@ -104,16 +105,28 @@ function Popup({
     </dialog>
   );
 }
-function Art({ item: p, t }: { item: Entry; t: Locale }) {
-  const [bad, setBad] = useState(false);
-  const src = p.id === "home" ? t(p.image, p.altImage) : p.image;
-  if (!src || bad)
+function Art({
+  item: p,
+  t,
+  source = p.image,
+  large = false,
+  priority = false,
+}: {
+  item: Entry;
+  t: Locale;
+  source?: string;
+  large?: boolean;
+  priority?: boolean;
+}) {
+  const [failed, setFailed] = useState(0);
+  const src = localImage(source, large && !failed);
+  if (!source || failed > (large ? 1 : 0))
     return (
       <div className="readme">
         <span>
-          {bad ? t("暂时无法载入原图", "Original unavailable") : "README.md"}
+          {failed ? t("暂时无法载入图片", "Image unavailable") : "README.md"}
         </span>
-        <strong>{bad ? p.en : p.readme}</strong>
+        <strong>{failed ? t(p.zh, p.en) : p.readme}</strong>
         <small>{t("项目说明", "Project notes")}</small>
       </div>
     );
@@ -122,8 +135,11 @@ function Art({ item: p, t }: { item: Entry; t: Locale }) {
       className={"original " + p.id}
       alt={t(p.zh, p.en)}
       referrerPolicy="no-referrer"
+      decoding="async"
+      loading={large || priority ? "eager" : "lazy"}
+      fetchPriority={large || priority ? "high" : "auto"}
       src={src}
-      onError={() => setBad(true)}
+      onError={() => setFailed((n) => n + 1)}
     />
   );
 }
@@ -135,7 +151,9 @@ function Avatar({ p }: { p: Entry }) {
     <img
       className="avatar"
       alt=""
-      src={p.avatar}
+      src={localImage(p.avatar)}
+      decoding="async"
+      loading="lazy"
       referrerPolicy="no-referrer"
       onError={() => hide(true)}
     />
@@ -190,7 +208,11 @@ function Creator({
           return (
             <button key={x.id} onClick={() => open(x)}>
               {x.image ? (
-                <img alt="" src={x.image} referrerPolicy="no-referrer" />
+                <img
+                  alt=""
+                  src={localImage(t(x.image, x.altImage || x.image))}
+                  decoding="async"
+                />
               ) : (
                 icon(cats.indexOf(award))
               )}
@@ -239,8 +261,7 @@ function EntryView({
 }) {
   const [index, switchTo] = useState(0);
   const variant = p.variants[index];
-  const image =
-    variant?.image || (p.id === "home" ? t(p.image, p.altImage) : p.image);
+  const image = variant?.image || t(p.image, p.altImage || p.image);
   return (
     <>
       <h2>{t(p.zh, p.en)}</h2>
@@ -254,13 +275,13 @@ function EntryView({
           <video
             controls
             playsInline
-            poster={p.image}
+            poster={localImage(p.image, true)}
             preload="metadata"
             src={p.demo}
             aria-label={t("低成本复刻实机演示", "Replica in motion")}
           />
         ) : (
-          <Art item={variant ? { ...p, image } : p} key={image} t={t} />
+          <Art item={p} source={image} large key={image} t={t} />
         )}
       </div>
       {variant && (
@@ -278,7 +299,7 @@ function EntryView({
                 aria-pressed={i === index}
                 onClick={() => switchTo(i)}
               >
-                <img alt="" src={v.image} referrerPolicy="no-referrer" />
+                <img alt="" src={localImage(v.image)} decoding="async" />
               </button>
             ))}
           </div>
@@ -606,6 +627,12 @@ export default function Awards({
     votes = arr.filter(isVote).length;
   const changed =
     !saved || JSON.stringify(saved.answers) !== JSON.stringify(arr);
+  let nextIdx = arr.findIndex((a, k) => !a.pick && k > idx);
+  if (nextIdx === -1) nextIdx = arr.findIndex((a) => !a.pick);
+  useEffect(() => {
+    if (!ready || closed || panel || nextIdx < 0 || nextIdx === idx) return;
+    return warmThumbnails(cats[nextIdx].entries, en);
+  }, [ready, closed, panel, idx, nextIdx, en]);
   const close = () => {
     if (!busy) {
       show(null);
@@ -696,10 +723,8 @@ export default function Awards({
     });
   };
   const next = () => {
-    let i = arr.findIndex((a, k) => !a.pick && k > idx);
-    if (i === -1) i = arr.findIndex((a) => !a.pick);
-    if (i === -1 || i === idx) show("review");
-    else go(i);
+    if (nextIdx === -1 || nextIdx === idx) show("review");
+    else go(nextIdx);
   };
   const choiceName = (id: string, k: number) => {
     const x = cats[k].entries.find((e) => e.id === id);
@@ -969,7 +994,7 @@ export default function Awards({
             className={"grid " + active.icon + " size-" + active.entries.length}
             key={idx}
           >
-            {active.entries.map((p) => (
+            {active.entries.map((p, index) => (
               <article key={p.id} className={pick === p.id ? "chosen" : ""}>
                 <button
                   className="media"
@@ -979,7 +1004,13 @@ export default function Awards({
                     show("entry");
                   }}
                 >
-                  <Art t={t} item={p} />
+                  <Art
+                    t={t}
+                    item={p}
+                    source={cover(p, en)}
+                    key={cover(p, en)}
+                    priority={index < 2}
+                  />
                   {p.id === "christmas" && (
                     <span className="tag">{t("官方作品", "Official")}</span>
                   )}
