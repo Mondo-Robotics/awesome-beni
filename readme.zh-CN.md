@@ -84,6 +84,8 @@
 - [Bad Beni Shades – Sketch Eyes](https://makerworld.com/en/models/3845522-bad-beni-shades-sketch-eyes) - 手绘风歪斜方眼。
 - [头戴耳机](https://makerworld.com/en/models/3636173-headphones-for-mondorobotics-beni-handle-protect) - TPU 头梁满填充，PETG 耳罩配毛绒耳垫，还能当提手和头部护具。
 - [Johnny 5 头罩](https://makerworld.com/en/models/3881744-johnny-5-inspired-beni-head-protector) - 致敬《霹雳五号》Johnny 5 的头部保护罩，带蜂窝眼罩、眉毛和机械细节。
+- [瓦力机身罩](https://makerworld.com/en/models/3914669-wall-e-body-cover-for-modorobotics-beni-robot) - 与瓦力眼睛配套的机身盖板，PETG 打印，3MF 已带配色。
+- [WALL-E 风格 8 件套外壳](https://makerworld.com/en/models/3924883-beni-s-wall-e-style-multicolor-case-8-piece-set) - 适配无耳版 Beni 的多色八件套：肩、胸、眼、头、腿、电池盖与盖板。
 
 ### 挂载
 
