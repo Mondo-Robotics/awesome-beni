@@ -2,11 +2,13 @@
 
 [Open the 2026 ballot](https://mondo-robotics.github.io/awesome-beni/awards/2026/)
 
-The third trial features 28 nominations from 18 creators and teams in the [Awesome Beni catalog](https://github.com/Mondo-Robotics/awesome-beni/blob/9dd53c6cb65f59c04be7604d144769487a10f4d8/readme.md). The five shortlists contain 9, 2, 5, 8 and 4 projects. Headphones and Racing Wing enter Best Ear of the Year. The only official entry, MONDO Robotics’ Beni Christmas Set, joins four community projects in Best Dressed Beni. Independent projects can share an author. The six Bad Beni Shades designs share one spot. Select a creator to browse their work.
+The official 2026 ballot features 28 nominations from 18 creators and teams in the [Awesome Beni catalog](https://github.com/Mondo-Robotics/awesome-beni/blob/9dd53c6cb65f59c04be7604d144769487a10f4d8/readme.md). The five shortlists contain 9, 2, 5, 8 and 4 projects. Headphones and Racing Wing enter Best Ear of the Year. The only official entry, MONDO Robotics’ Beni Christmas Set, joins four community projects in Best Dressed Beni. Independent projects can share an author. The six Bad Beni Shades designs share one spot. Select a creator to browse their work.
 
-The provisional rule is one choice per category. No Award counts as a valid vote. Skips are excluded. A project needs more than half the valid votes to win. Results are separate from official voting.
+Each category has one round and one choice per voter. The highest vote count wins, with all tied projects sharing the award. If No Award wins or ties for first, the award stays vacant. Skips are excluded. A category with zero valid votes stays vacant.
 
-The frontend and Worker both use `abas-2026-trial-3`. Drafts, sign-in state and D1 ballots are scoped to the round. The server rejects out-of-round reads and writes and retains both previous trials unchanged. No schema change is required.
+Voting closes at **2027-01-01 12:00:00 UTC**, the end of December 31 [Anywhere on Earth](https://www.ieee802.org/16/aoe.html). This is 20:00 in Beijing. The Worker accepts only complete ballots received before that instant. Each GitHub account can resubmit until then. Only its last accepted revision counts. After the cutoff, voting is read-only.
+
+The frontend and Worker both use `abas-2026-official`. Drafts, sign-in state and D1 ballots are scoped to the round. The server rejects out-of-round reads and writes and retains all three previous trials unchanged. No schema change is required.
 
 Entries link to the original projects. Thumbnail images load from their original hosts. The Beni mascot comes from the repository. Font licenses are included in `public/fonts`.
 
@@ -18,8 +20,8 @@ The Awards workflow validates pull requests. On main it publishes only `dist` to
 
 ## Ballot API
 
-The GitHub OAuth app uses one exact redirect URL, state and PKCE. Only a public identity is required. Access and refresh tokens are discarded after the identity check. The API saves a session hash for six hours, removes expired sessions during sign-in, and stores the numeric GitHub ID with each submitted ballot. The last accepted revision replaces the previous choices. Drafts stay in the browser. Only aggregate trial totals are available to signed-in participants who submitted a ballot.
+The GitHub OAuth app uses one exact redirect URL, state and PKCE. Only a public identity is required. Access and refresh tokens are discarded after the identity check. The API saves a session hash for six hours, removes expired sessions during sign-in, and stores the numeric GitHub ID with each submitted ballot. The last accepted revision replaces the previous choices. Drafts stay in the browser. Only aggregate vote totals are available to signed-in participants who submitted a ballot.
 
 To maintain the API with Wrangler, copy `worker/config.example.json` to the ignored `wrangler.jsonc` and insert the existing D1 ID. New installations need `worker/schema.sql` applied to the D1 binding before first use. Deploy with `wrangler deploy` and set `GITHUB_CLIENT_SECRET` as an encrypted Worker secret. Keep private settings outside Git. Set the GitHub app metadata in `app/config.ts` and align the API origin in `app/auth.ts` and `app/index.html` when using a different host.
 
-The round guard only accepts trial ballots. Official voting needs a final shortlist, its own round ID, dates and a results-release policy. Update both the Worker and frontend together for a new round.
+The Worker checks the round on all ballot reads and writes and enforces the deadline using its own clock. Update the Worker and frontend together for any future round.

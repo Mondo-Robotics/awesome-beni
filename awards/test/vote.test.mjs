@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import { readFileSync } from 'node:fs';
 import api from '../worker/index.mjs';
-import {site,round} from '../app/config.ts';
-import {categories, count, valid} from '../app/model.ts';
+import {site,round,deadline,closesAt} from '../app/config.ts';
+import {categories, count, valid, rankVotes} from '../app/model.ts';
 
 function database(){
  const db=new DatabaseSync(':memory:');
@@ -20,12 +20,12 @@ const first=categories.map(c=>({pick:c.entries[0].id,reason:''}));
 const answers=structuredClone(first);
 answers[1].pick='none';
 answers[2].pick='skip';
-const priorRounds=['abas-2026-trial-1','abas-2026-trial-2'];
+const priorRounds=['abas-2026-trial-1','abas-2026-trial-2','abas-2026-trial-3'];
 const ballot='ballot?round='+round;
 const results=ballot+'&view=tally';
 
-test('V3 categories allow their own entries and keep No Award at the end',()=>{
- assert.equal(round,'abas-2026-trial-3');
+test('Official categories allow their own entries and keep No Award at the end',()=>{
+ assert.equal(round,'abas-2026-official');
  assert.deepEqual(categories.map(c=>c.entries.length),[9,2,5,8,4]);
  const ids=categories.flatMap(c=>c.entries.map(e=>e.id));
  assert.equal(new Set(ids).size,ids.length);
@@ -45,16 +45,18 @@ test('V3 categories allow their own entries and keep No Award at the end',()=>{
    assert.equal(valid(sample),false);
  }
 });
-test('skips excluded, No Award counts, ties do not win',()=>{
+test('skips excluded, No Award counts and takes precedence on a tie',()=>{
  assert.ok(valid(answers));assert.ok(!valid(answers.slice(1)));
  const a=structuredClone(answers);a[0].pick='none';
  const t=count([answers,a]);
- assert.equal(t[0].winner,-1);assert.equal(t[0].total,2);
+ assert.deepEqual(t[0].winners,[]);assert.equal(t[0].winner,-1);assert.equal(t[0].total,2);
  assert.equal(t[1].winner,categories[1].entries.length);assert.equal(t[1].total,2);
  assert.equal(t[2].total,0);assert.equal(t[2].winner,-1);
 });
 test('OAuth, round isolation, voting, tally and session invalidation',async(t)=>{
  const env={DB:database(),GITHUB_CLIENT_SECRET:'for-local-tests-only'};
+ let now=deadline-60_000;
+ t.mock.method(Date,'now',()=>now);
  const call=(path,method='GET',data,token,source=origin)=>{
    const body=data===undefined?undefined:JSON.stringify(data);
    return api.fetch(new Request('https://example.org/'+path,{method,body,headers:{
@@ -74,14 +76,14 @@ test('OAuth, round isolation, voting, tally and session invalidation',async(t)=>
    return Response.json({id:voter,login:'user'+voter});
  });
  const login=async()=>(await (await call('session','POST',{code:'a'.repeat(20),verifier:'a'.repeat(43)})).json()).session;
- assert.deepEqual(await (await call('health')).json(),{ready:true,round});
+ assert.deepEqual(await (await call('health')).json(),{ready:true,round,closesAt,serverNow:now,closed:false});
  assert.equal((await call('ballot')).status,401);
  const sid=await login();assert.ok(sid);
  assert.equal((await call(ballot,'GET',undefined,sid,'https://example.org')).status,403);
  const cast=(a,p=0,s=sid,r=round)=>call('ballot','POST',{answers:a,previous:p,round:r},s);
  const read=(path,s=sid)=>call(path,'GET',undefined,s);
  const tally=async()=>(await (await read(results)).json()).tally;
- // Neither earlier trial grants access to the V3 tally or pre-fills the new form.
+ // A previous trial vote cannot reveal official totals or populate the ballot.
  for(const priorRound of priorRounds){
    env.DB.prepare('INSERT INTO ballots VALUES(?,?,?,?)').bind(priorRound,String(voter),JSON.stringify(first),11).run();
    assert.equal((await cast(answers,11,sid,priorRound)).status,403);
@@ -117,6 +119,25 @@ test('OAuth, round isolation, voting, tally and session invalidation',async(t)=>
  assert.equal((await read(results,other)).status,403);
  assert.equal((await cast(answers,0,other)).status,200);
  assert.deepEqual(await tally(),count([edit,answers]));
+ // A new account can submit up to the final millisecond. At the boundary
+ // neither initial ballots nor revisions are accepted, even with a stale client.
+ voter=44;const last=await login();
+ voter=45;const late=await login();
+ now=deadline-1;
+ const lastBallot=await cast(first,0,last);
+ assert.equal(lastBallot.status,200);
+ const accepted=await lastBallot.json();
+ assert.equal(accepted.updated,deadline-1);
+ for(now of [deadline,deadline+1]){
+   assert.equal((await (await call('health')).json()).closed,true);
+   const blocked=await cast(answers,0,late);
+   assert.equal(blocked.status,410);
+   assert.deepEqual(await blocked.json(),{error:'voting-closed'});
+   assert.equal((await cast(answers,accepted.updated,last)).status,410);
+   assert.deepEqual(await (await read(ballot,last)).json(),{saved:accepted});
+   assert.deepEqual(await (await read(ballot,late)).json(),{saved:null});
+   assert.deepEqual(await tally(),count([edit,answers,first]));
+ }
  assert.equal((await call('session','DELETE',undefined,sid)).status,200);
  assert.equal((await read(ballot)).status,401);
  for(const priorRound of priorRounds){
@@ -180,4 +201,26 @@ test('Worker OAuth requests never follow redirects or create a session from one'
    ['https://api.github.com/user','manual']
  ]);
  assert.equal(env.DB.prepare('SELECT count(*) AS n FROM sessions').first().n,0);
+});
+
+test('one round, highest vote count wins even below half',()=>{
+ const option=i=>categories[0].entries[i].id;
+ const ballots=[option(0),option(1),option(2),'none','skip',option(0),option(1),option(2),option(0),option(1),option(0)]
+   .map(pick=>[{pick,reason:''}, ...first.slice(1)]);
+ const result=count(ballots)[0];
+ assert.equal(result.total,10);
+ assert.equal(result.winner,0);
+ assert.deepEqual(result.leaders,[0]);
+ assert.deepEqual(count([])[0].leaders,[]);
+ assert.deepEqual(count(ballots.slice(0,-1))[0].leaders,[0,1]);
+});
+
+test('shared first place and the special No Award choice use the same standings',()=>{
+ assert.deepEqual(rankVotes([4,3,2,1]).winners,[0]);
+ assert.deepEqual(rankVotes([2,5,1,5,3]).winners,[1,3]);
+ assert.deepEqual(rankVotes([2,2,2,1]).winners,[0,1,2]);
+ assert.deepEqual(rankVotes([2,2,2]).winners,[]);
+ assert.deepEqual(rankVotes([4,3,4]).winners,[]);
+ assert.deepEqual(rankVotes([1,3,4]).winners,[]);
+ assert.deepEqual(rankVotes([0,0,0]).winners,[]);
 });

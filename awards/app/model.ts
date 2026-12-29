@@ -67,14 +67,28 @@ export function valid(input: unknown, draft = false): input is Choice[] {
   );
 }
 export type Saved = { answers: Choice[]; updated: number };
-export type Tally = { votes: number[]; total: number; winner: number }[];
+// The last choice in each category is No Award. Zero votes have no leaders.
+export function rankVotes(votes: number[]) {
+  const total = votes.reduce((a, b) => a + b, 0);
+  const highest = Math.max(0, ...votes);
+  const leaders = votes.flatMap((n, i) => (n > 0 && n === highest ? [i] : []));
+  // No Award vetoes a shared first place. All other top projects win together.
+  const winners = leaders.includes(votes.length - 1) ? [] : leaders;
+  return {
+    votes,
+    total,
+    leaders,
+    winners,
+    winner: leaders.length === 1 ? leaders[0] : -1,
+  };
+}
+export type Tally = ReturnType<typeof rankVotes>[];
 export function count(all: Choice[][]): Tally {
   return categories.map(({ entries }, index) => {
     const keys = [...entries.map((e) => e.id), "none"];
     const votes = keys.map(
       (k) => all.filter((row) => row[index].pick === k).length,
     );
-    const total = votes.reduce((a, b) => a + b, 0);
-    return { votes, total, winner: votes.findIndex((n) => 2 * n > total) };
+    return rankVotes(votes);
   });
 }
